@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment variables and credentials
+.env*
+!.env.example
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Local datasets and videos
+/data/*
+!/data/.gitkeep
+
+# Model weights and checkpoints
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.model
+/checkpoints/
+/models/
+
+# Generated experiment outputs
+/results/*
+!/results/.gitkeep
+
+# IDE-specific files
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
+*.swo
