@@ -62,3 +62,78 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 On Windows, use `.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"`.
 This project setup does not download model weights or datasets.
+
+## VideoQA preprocessing (WBS 6.1–6.4)
+
+Input: one local video readable by OpenCV (for example `data\sample.mp4`); no
+TempCompass question file or model is required. The CLI requires `--video` and
+`--out`. Sampling is fixed at 12 equal-duration interval midpoints. Videos with
+fewer than 12 frames, unreadable/empty files, or invalid video metadata fail
+with an error. Codec support depends on the local OpenCV build.
+
+Run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.preprocessing.run --video data\sample.mp4 --out outputs\sample
+```
+
+The output contains exactly 12 full-frame PNGs and 48 crop PNGs, plus the JSON
+manifest:
+
+```text
+outputs/sample/
+|-- manifest.json
+|-- frames/frame_00.png ... frame_11.png
+|-- crops/frame_00_top_left.png ... frame_11_bottom_right.png
+```
+
+`A` is an ordered JSON list of 12 full-frame entries. `B` is an ordered list of
+60 entries grouped per sample as `full`, `top_left`, `top_right`, `bottom_left`,
+`bottom_right`. Each entry has integer `sample_index`, numeric
+`target_timestamp_s`, nullable numeric `reported_timestamp_s` and
+`decoded_frame_index`, string `role`, and relative string `image_path`.
+Example entry:
+
+```json
+{"sample_index":0,"target_timestamp_s":0.166667,"reported_timestamp_s":0.166667,"decoded_frame_index":2,"role":"top_left","image_path":"crops/frame_00_top_left.png"}
+```
+
+Khoa can select `A` or `B`, resolve image paths relative to `manifest.json`,
+and preserve entry order and time/role labels when creating inference messages.
+`target_timestamp_s` is the planned midpoint; `reported_timestamp_s` is the
+decoder's reported time and can be null or approximate:
+
+```python
+import json
+from pathlib import Path
+from PIL import Image
+
+manifest_path = Path("outputs/sample/manifest.json")
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+image_root = manifest_path.parent
+configuration = "B"  # or "A"
+for entry in manifest[configuration]:
+    with Image.open(image_root / entry["image_path"]) as image:
+        item = {
+            "image": image.convert("RGB"),
+            "target_time_seconds": entry["target_timestamp_s"],
+            "reported_time_seconds": entry["reported_timestamp_s"],
+            "role": entry["role"],
+            "sample_index": entry["sample_index"],
+        }
+        # Pass item to the inference message/processor here.
+```
+
+This is the proposed handoff contract; `src/inference/` currently has no
+implementation to integrate with. Do not treat image count as a fixed visual
+token count. OpenCV timestamps are approximate for some codecs and VFR videos;
+verify them using a real TempCompass sample before experimental use.
+
+Run all repository tests with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Keep input videos in ignored `data/` and generated results in ignored `outputs/`;
+do not commit videos or generated images.

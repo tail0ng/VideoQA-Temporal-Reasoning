@@ -248,6 +248,7 @@ secrets.json
 # Generated experiment outputs
 /results/*
 !/results/.gitkeep
+/outputs/
 
 # IDE-specific files
 .idea/
