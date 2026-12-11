@@ -49,6 +49,11 @@ def inspect_video(video_path: str | Path) -> VideoInfo:
             or height < 2
         ):
             raise VideoProcessingError("Missing/invalid FPS, frame count, or dimensions")
+        if frame_count < NUM_FRAMES:
+            raise VideoProcessingError(
+                f"Video must contain at least {NUM_FRAMES} frames; "
+                f"metadata reports {frame_count}"
+            )
         return VideoInfo(
             str(path), width, height, fps, frame_count, frame_count / fps
         )
