@@ -98,8 +98,8 @@ Example entry:
 {"sample_index":0,"target_timestamp_s":0.166667,"reported_timestamp_s":0.166667,"decoded_frame_index":2,"role":"top_left","image_path":"crops/frame_00_top_left.png"}
 ```
 
-Khoa can select `A` or `B`, resolve image paths relative to `manifest.json`,
-and preserve entry order and time/role labels when creating inference messages.
+The inference reader resolves image paths relative to `manifest.json` and
+preserves entry order and time/role labels when creating inference messages.
 `target_timestamp_s` is the planned midpoint; `reported_timestamp_s` is the
 decoder's reported time and can be null or approximate:
 
@@ -124,10 +124,62 @@ for entry in manifest[configuration]:
         # Pass item to the inference message/processor here.
 ```
 
-This is the proposed handoff contract; `src/inference/` currently has no
-implementation to integrate with. Do not treat image count as a fixed visual
-token count. OpenCV timestamps are approximate for some codecs and VFR videos;
-verify them using a real TempCompass sample before experimental use.
+OpenCV timestamps are approximate for some codecs and VFR videos. The reader
+uses decoder time when available, falls back to the target time, and rejects
+duplicate decoded indices, non-increasing times and inconsistent crop metadata.
+
+## Qwen inference on Colab or Kaggle (WBS 5.7–5.9, 6.5–6.10)
+
+Run `python notebooks/pack.py` from the checkout and upload
+`outputs/khoa_colab_kaggle.ipynb` to Colab or Kaggle. It includes the Python
+source from this checkout. Regenerate it after editing the modules. For a
+local kernel with the repo available, open [the source notebook](notebooks/khoa_inference.ipynb).
+Use a fresh session with internet access. The hosted setup uses the runtime's
+CUDA-enabled PyTorch and records its version. The default GPU mode uses one
+BF16-capable GPU, batch size 1, SDPA and greedy decoding with up to 8 new tokens.
+Select `PRECISION = "nf4"` explicitly for a separate low-memory pilot.
+
+| MODE | Inputs | Output |
+| --- | --- | --- |
+| `tokens` | CPU and Qwen processor | Image counts, grids, actual token counts and match flags |
+| `pilot` | GPU, built-in examples or a pilot sample file | One-image warm-up and smoke test, A/B/C′ runs |
+| `main` | GPU and the team's 40-question sample | 120 rows including unsuccessful attempts |
+
+Set `SAMPLES` to an array of objects in JSON, a JSONL file, or a CSV with
+the same fields. Keep video IDs as strings. The reader also accepts
+`Question ID`-style headers, labeled options on separate lines inside
+`question`, and `order` for Event Order. Ground truth stays out of the prompt.
+
+```json
+{"question_id":"pilot-attr","video_id":"1059718130","category":"attribute_change","question":"What is happening to the video's brightness?","options":{"A":"getting darker","B":"staying the same","C":"turning brighter"}}
+```
+
+Use `VIDEO_DIR/<video_id>.mp4`, an optional per-row `video_path`, or existing
+`MANIFEST_DIR/<video_id>/manifest.json` with its PNGs. Existing manifests take
+priority. Use a writable manifest directory to generate missing entries.
+Keep pilot source videos and variants separate from the 20 Attribute Change
+and 20 Event Order questions. Preserve `pair_id` when available.
+
+The initial pilot caps are 112 visual tokens per full image and 28 per crop.
+Each image is resized once from the original, then processed with further
+resizing and truncation disabled. C′ searches 28-pixel grids above A within
+source dimensions, allowing rounding of a common scale. The actual count of
+image positions is cross-checked against the merged grids. Use C′ rows with
+`token_match=True` (relative gap at most 5%) for the matched comparison.
+Larger gaps are logged for diagnostics. `unmatched` means no larger grid fit.
+
+The final cell exports a ZIP. Join `predictions.csv` and `resource_usage.csv`
+by `run_id`, `question_id` and `config` (`A`, `B`, `C_prime`). Keep
+`invalid_answer` for scoring. `preprocess_ms` covers loading PNGs through
+processor output, `inference_ms` covers synchronized generation, and
+`total_ms` includes device transfer and decoding. Video extraction and model
+loading are separate. `peak_vram_mib` measures peak PyTorch GPU allocation
+including model weights. Save `smoke.json` and `run_config.json` alongside the CSVs.
+
+Use one writer per output directory. Each attempt updates `predictions.jsonl`
+and refreshes the CSVs. Restore the run directory on persistent storage to
+resume. The same settings retry `oom` and `error` rows, skipping completed rows.
+Use a fresh `RUN_ID` when changing inputs, precision, code or token caps.
 
 Run all repository tests with:
 
