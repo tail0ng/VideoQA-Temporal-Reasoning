@@ -12,6 +12,7 @@ from PIL import Image
 from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 
 from .inputs import Frame
+from .runtime import resolve_precision
 from .token_budget import (
     FACTOR,
     MATCH_TOLERANCE,
@@ -31,12 +32,11 @@ def load_processor():
     return AutoProcessor.from_pretrained(MODEL_ID, revision=REVISION, use_fast=False)
 
 
-def load_model(precision: str = "bf16"):
-    """Load the model on one CUDA device. NF4 is an explicit low-memory pilot option."""
-    if not torch.cuda.is_available():
-        raise RuntimeError("Select a CUDA GPU runtime in Colab or Kaggle")
-    if precision not in {"bf16", "nf4"}:
-        raise ValueError("Choose bf16 or nf4")
+def load_model(precision: str = "auto", *, mode: str = "pilot"):
+    """Load model weights on a single CUDA device using the selected experiment precision."""
+    precision = resolve_precision(mode, precision)
+    if precision is None:
+        raise ValueError("Use load_processor() for tokens mode")
     dtype = torch.bfloat16
     kwargs = {}
     if precision == "nf4":
@@ -44,10 +44,11 @@ def load_model(precision: str = "bf16"):
 
         dtype = torch.float16
         kwargs["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=dtype,
+            llm_int8_skip_modules=["visual", "lm_head"],
         )
-    elif not torch.cuda.is_bf16_supported(including_emulation=False):
-        raise RuntimeError("Native BF16 unavailable. Select a BF16 GPU or change pilot precision.")
     return Qwen2_5_VLForConditionalGeneration.from_pretrained(
         MODEL_ID,
         revision=REVISION,

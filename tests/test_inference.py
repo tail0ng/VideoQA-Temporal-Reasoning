@@ -7,9 +7,54 @@ import torch
 from PIL import Image
 
 from src.inference import run
-from src.inference.engine import infer
+from src.inference.engine import infer, load_model
 from src.inference.inputs import parse_question, read_manifest, read_questions
+from src.inference.runtime import resolve_precision
 from src.inference.token_budget import Budget, capped_size, count_visual_tokens, match_size
+
+
+def test_t4_pilot_selects_nf4_before_loading_and_preserves_main_protocol(monkeypatch):
+    gpu = SimpleNamespace(name="Tesla T4", total_memory=14912 * 1024**2)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "current_device", lambda: 0)
+    monkeypatch.setattr(torch.cuda, "get_device_properties", lambda device: gpu)
+    monkeypatch.setattr(torch.cuda, "is_bf16_supported", lambda including_emulation: False)
+    assert resolve_precision("pilot", "auto") == "nf4"
+    assert resolve_precision("main", "nf4") == "nf4"
+    with pytest.raises(RuntimeError, match="main"):
+        resolve_precision("main", "auto")
+    with pytest.raises(RuntimeError, match="native BF16"):
+        resolve_precision("pilot", "bf16")
+
+    model = SimpleNamespace(eval=lambda: "loaded")
+    kwargs = {}
+
+    def load_checkpoint(name, **settings):
+        kwargs.update(settings)
+        return model
+
+    monkeypatch.setattr("transformers.BitsAndBytesConfig", lambda **options: options)
+    monkeypatch.setattr(
+        "src.inference.engine.Qwen2_5_VLForConditionalGeneration.from_pretrained", load_checkpoint
+    )
+    assert load_model() == "loaded"
+    assert kwargs["torch_dtype"] == torch.float16
+    assert kwargs["quantization_config"]["bnb_4bit_quant_type"] == "nf4"
+    assert kwargs["quantization_config"]["bnb_4bit_compute_dtype"] == torch.float16
+    assert kwargs["device_map"] == {"": 0}
+
+    monkeypatch.setattr(torch.cuda, "is_bf16_supported", lambda including_emulation: True)
+    assert resolve_precision("pilot", "auto") == "nf4"
+    gpu.total_memory = 24 * 1024**3
+    assert resolve_precision("pilot", "auto") == "bf16"
+    assert resolve_precision("main", "auto") == "bf16"
+
+
+def test_processor_only_can_skip_cuda(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    assert resolve_precision("tokens", "auto") is None
+    with pytest.raises(RuntimeError, match="CUDA"):
+        resolve_precision("pilot", "auto")
 
 
 def test_selected_grids_respect_the_source_and_actual_b_target():

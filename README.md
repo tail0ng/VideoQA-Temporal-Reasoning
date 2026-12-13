@@ -134,10 +134,14 @@ Run `python notebooks/pack.py` from the checkout and upload
 `outputs/khoa_colab_kaggle.ipynb` to Colab or Kaggle. It includes the Python
 source from this checkout. Regenerate it after editing the modules. For a
 local kernel with the repo available, open [the source notebook](notebooks/khoa_inference.ipynb).
-Use a fresh session with internet access. The hosted setup uses the runtime's
-CUDA-enabled PyTorch and records its version. The default GPU mode uses one
-BF16-capable GPU, batch size 1, SDPA and greedy decoding with up to 8 new tokens.
-Select `PRECISION = "nf4"` explicitly for a separate low-memory pilot.
+Use a fresh session with internet access. The hosted setup installs the pinned
+Hugging Face packages into a session directory and uses the runtime's CUDA
+PyTorch. The default pilot (`PRECISION = "auto"`) uses BF16 on GPUs with native
+support and at least 20 GiB of VRAM. On a Tesla T4 it selects NF4 with FP16
+compute, retaining the vision encoder and LM head in FP16. This threshold is
+a pilot heuristic. Main runs require an explicit `"nf4"` selection on smaller
+GPUs. Keep quantized results separate from BF16. Both use batch size 1, SDPA
+and greedy decoding with up to 8 new tokens.
 
 | MODE | Inputs | Output |
 | --- | --- | --- |
