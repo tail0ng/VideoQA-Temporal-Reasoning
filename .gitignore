@@ -250,6 +250,22 @@ secrets.json
 !/results/.gitkeep
 /outputs/
 
+# LaTeX build artifacts (keep paper/main.pdf preview)
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.lof
+paper/*.log
+paper/*.lot
+paper/*.out
+paper/*.run.xml
+paper/*.synctex.gz
+paper/*.toc
+paper/*.xdv
+
 # IDE-specific files
 .idea/
 .vscode/*

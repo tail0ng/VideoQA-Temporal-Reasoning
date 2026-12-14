@@ -1,0 +1,36 @@
+% Working IEEE conference layout for an ICME 2027-style seminar draft.
+% IMPORTANT: Confirm/adopt the specific ICME 2027 official template prior to actual submission.
+% This is an academic draft; no experimental numbers have been fabricated.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[TO BE COMPLETED: #1]}}
+\title{Evaluating Spatial Cropping for Temporal Understanding in Video Question Answering on TempCompass}
+\author{\IEEEauthorblockN{Nguyen Trong Tai, Nguyen Minh Khoa, Lo Chi Thanh, Thai Nguyen Tuan Kiet}
+\IEEEauthorblockA{Faculty of Information Technology, University of Science, VNU-HCM, Vietnam\\
+\textit{Seminar research draft -- affiliation and author order to confirm}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study whether allocating additional visual input to spatial crops improves temporal question answering when video sampling times remain fixed. The planned evaluation compares three representations of the same twelve video frames: (A) whole frames, (B) whole frames plus four nonoverlapping spatial crops per frame, and (C') higher-resolution whole frames matched to B by the measured visual-token budget. Using a frozen Qwen2.5-VL-7B-Instruct model and multiple-choice questions from TempCompass, we aim to report accuracy alongside visual-token usage, inference latency, and peak GPU memory. This manuscript documents the experimental design; quantitative findings will be inserted only after the matched evaluation is completed.
+\end{abstract}
+\begin{IEEEkeywords}
+Video question answering, temporal reasoning, spatial cropping, visual tokens, TempCompass, multimodal language models
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

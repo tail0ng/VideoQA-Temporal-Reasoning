@@ -1,0 +1,30 @@
+\section{Methodology}
+\subsection{Dataset and evaluation scope}
+We use multiple-choice items from the released TempCompass benchmark \cite{liu2024tempcompass}. The full proposal specifies 1,580 multiple-choice questions across five temporal aspects. The current seminar plan narrows its exploratory pilot to 40 items (20 attribute-change and 20 event-order). These are \emph{different scopes}; all results and claims in this draft will explicitly refer to the subset actually evaluated. Items should preserve source-video identifiers, variants, question/options, category, and ground-truth answers. \pending{Insert fixed selection rule, item IDs and provenance from the data owner's finalized export.}
+
+\subsection{Time-preserving visual preprocessing}
+For video duration $T$, we sample twelve nominal timestamps at interval midpoints:
+\begin{equation}
+  t_i = \frac{(i+1/2)T}{12}, \qquad i=0,\ldots,11.
+\end{equation}
+We retain the decoded frame indices and reported timestamps for auditability. All representations use precisely these sampled frames. Cropping is performed on each original decoded frame before any downstream resizing. Each frame yields four nonoverlapping regions in top-left, top-right, bottom-left, bottom-right order.
+
+\subsection{Input configurations}
+\begin{table}[t]
+\centering
+\caption{Controlled visual input configurations.}
+\label{tab:conditions}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Per sampled time & Total images\\
+\midrule
+A & One whole frame & 12\\
+B & One whole frame + four 2$\times$2 crops & 60\\
+C' & One higher-resolution whole frame & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+B preserves A's whole-frame contextual view and adds four crops at each sampled time. C' uses twelve whole frames adjusted to approximate B's measured visual-token budget. Token matching is based on the \emph{actual processor input} (including image-grid accounting), not on image counts. The proposal defines a maximum relative deviation of 5\% for including a video in paired B/C' comparisons. When this target cannot be met, the matching failure and exclusion reason must be recorded, rather than silently modifying the dataset.
+
+\subsection{Model inference and prompt control}
+All conditions use the same frozen Qwen2.5-VL-7B-Instruct model, question and option ordering, and decoding policy. The proposed decoding is greedy (\texttt{do\_sample=False}, \texttt{max\_new\_tokens=8}). Visual elements are ordered by sampling timestamp; crop labels specify their spatial role and are interleaved with their corresponding images. The model is asked to return exactly one option letter. \pending{Verify actual model revision, processor settings, prompt serialization, NF4/BF16 precision, GPU and software versions from inference logs.}
