@@ -1,0 +1,38 @@
+{
+  "folders": [
+    {
+      "path": ".."
+    }
+  ],
+  "settings": {
+    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.latex.recipe.default": "latexmk (pdfLaTeX + BibTeX)",
+    "latex-workshop.latex.recipes": [
+      {
+        "name": "latexmk (pdfLaTeX + BibTeX)",
+        "tools": [
+          "latexmk"
+        ]
+      }
+    ],
+    "latex-workshop.latex.search.rootFiles.include": [
+      "paper/main.tex"
+    ],
+    "latex-workshop.latex.tools": [
+      {
+        "name": "latexmk",
+        "command": "latexmk.exe",
+        "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-pdf",
+          "-bibtex",
+          "-outdir=%OUTDIR%",
+          "%DOC%"
+        ],
+        "env": {}
+      }
+    ]
+  }
+}
