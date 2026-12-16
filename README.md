@@ -63,26 +63,6 @@ python -c "import torch; print(torch.cuda.is_available())"
 On Windows, use `.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"`.
 This project setup does not download model weights or datasets.
 
-## TempCompass data (multiple-choice)
-
-Run from the repository root with the local Python environment. On Windows,
-replace `.venv/bin/python` with `.venv\Scripts\python.exe`:
-
-```bash
-.venv/bin/python -m src.data.prepare_tempcompass --check-videos
-.venv/bin/python -m src.data.tempcompass --limit 1
-```
-
-Preparation downloads the original annotations and 410 released videos, checks
-SHA-256 hashes, and exports all 1,580 multiple-choice questions to
-`data/tempcompass/processed/multi-choice.jsonl`. `--check-videos` additionally
-decodes every frame and writes a video inventory. All downloaded/generated data
-stays under the ignored `data/` directory.
-
-The reader provides video ID, question, ordered choices, ground-truth label/text,
-and source/variant metadata. See [the data guide](docs/tempcompass.md) for the
-schema, filtering/export commands, offline use, and Python API.
-
 ## VideoQA preprocessing (WBS 6.1–6.4)
 
 Input: one local video readable by OpenCV (for example `data\sample.mp4`); no

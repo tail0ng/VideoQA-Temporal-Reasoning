@@ -1,0 +1,9 @@
+{
+  "run_id": "cpu_full_inputs_20261215T135420677823Z",
+  "verified_inputs": 120,
+  "inference_measured": false,
+  "source_sha256": "a521b96cf7c393f3bfabefdc922d41459e8c24cf884a396ffca88559e0380a6a",
+  "resource_csv_sha256": "3997c9b375b3533bd4e6cd3daf4f40069855c7936e5e796e2133bf29959338a1",
+  "processor_class": "Qwen2_5_VLProcessor",
+  "finished_at_utc": "2026-12-15T13:55:26.278763+00:00"
+}

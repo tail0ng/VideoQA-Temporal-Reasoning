@@ -1,0 +1,56 @@
+{
+  "run_id": "cpu_quick_20261215T143142855277Z",
+  "profile": "quick_cpu_letterbox4_v1",
+  "model_source": {
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/resolve/cc594898137f460bfe9f0759e9844b3ce807cfb5/preprocessor_config.json"
+  },
+  "device": "cpu",
+  "threads": 8,
+  "torch": "2.7.1+cu126",
+  "transformers": "4.57.6",
+  "bitsandbytes": "0.48.2",
+  "max_new_tokens": 1,
+  "do_sample": false,
+  "use_cache": false,
+  "batch_size": 4,
+  "input_policy": "A/B: 56x56; C_prime: 140x112; aspect-preserving BICUBIC contain, centered black letterbox; all 12 original midpoint timestamps retained; crops before resize",
+  "prompt_policy": "Same question/options; compact per-timestamp labels and F/TL/TR/BL/BR legend",
+  "latency_scope": "Whole batch model.generate, simultaneous request completion latency; repeated per member, do not sum; no divided serial latency",
+  "ram_scope": "Process RSS sampled every 25 ms; input preparation before model load; generation includes resident model and batch inputs",
+  "repeats_preprocessing": 1,
+  "repeats_inference": 1,
+  "warmup": "none",
+  "status": "finished",
+  "started_at_utc": "2026-12-15T14:31:47.422404+00:00",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "source_sha256": {
+    "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/src/inference/run_quick_cpu.py": "4ed1f2f3f4570b23ea7264687c1069405ef7cbf309194b34a149a968e7bbb2fa",
+    "src/inference/run_cpu.py": "776ba790e2e54cb789ea3f0bad688c473d21a3ae3e8d4f15407b42b1ce6f07f2",
+    "src/inference/cpu_quantization.py": "52a846d483b7f3cfbc7f6b2440477f1b90833d00634e74a0891a568f24456a04",
+    "src/preprocessing/core.py": "58cd92900adf99dbeb4bde0337905236f54d5b76e2c0d168f8e098ac4a0b708b",
+    "src/evaluation/evaluate.py": "be9a0e6159981d89579adc6e39f668742279c07080e756b9049f2a180ca85212"
+  },
+  "samples_sha256": "3bc4c7c61db3967d7db4027b5f98680808ed372b1ac03d889570abaa80102f20",
+  "questions_sha256": "cdbf3fcaa406b4ea66df2cd52b1560a46fb11fa451d93b8f607fa406e3536c13",
+  "weights_validation_sha256": "0beb1675ed177459234fa4530e8fd35c7fbf6e006413da406e1b214005bc36c1",
+  "model_load_time_s": 128.07056001,
+  "observed_quantization": {
+    "quant_types": [
+      "nf4"
+    ],
+    "double_quant_states": [
+      true
+    ],
+    "compute_dtypes": [
+      "torch.float32"
+    ],
+    "nonquantized_dtypes": [
+      "torch.bfloat16"
+    ]
+  },
+  "precision": "NF4 double quant; nonquantized=torch.bfloat16; compute=torch.float32",
+  "completed_questions": 120,
+  "finished_at_utc": "2026-12-15T15:46:55.230879+00:00"
+}
