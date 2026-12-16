@@ -1,0 +1,8 @@
+<|im_start|>system
+Answer with exactly one option letter.<|im_end|>
+<|im_start|>user
+F=full, TL=top-left, TR=top-right, BL=bottom-left, BR=bottom-right.t=0.631187sF<|vision_start|><|image_pad|><|vision_end|>t=1.89356sF<|vision_start|><|image_pad|><|vision_end|>t=3.155934sF<|vision_start|><|image_pad|><|vision_end|>t=4.418307sF<|vision_start|><|image_pad|><|vision_end|>t=5.680681sF<|vision_start|><|image_pad|><|vision_end|>t=6.943054sF<|vision_start|><|image_pad|><|vision_end|>t=8.205428sF<|vision_start|><|image_pad|><|vision_end|>t=9.467801sF<|vision_start|><|image_pad|><|vision_end|>t=10.730175sF<|vision_start|><|image_pad|><|vision_end|>t=11.992548sF<|vision_start|><|image_pad|><|vision_end|>t=13.254922sF<|vision_start|><|image_pad|><|vision_end|>t=14.517295sF<|vision_start|><|image_pad|><|vision_end|>What is the order of events in the video?
+A. Both events are happening concurrently
+B. A person is picking up a pineapple and then a squirrel is foraging
+C. A squirrel is foraging and then a person is picking up a pineapple<|im_end|>
+<|im_start|>assistant

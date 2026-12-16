@@ -1,0 +1,21 @@
+{
+  "run_id": "cpu_quick_20261215T143142855277Z",
+  "complete": true,
+  "verified_inputs": 120,
+  "verified_completed_questions": 120,
+  "verified_batches": 30,
+  "verified_accuracy_rows": 9,
+  "cache_and_decoding_verified": true,
+  "unmeasured_questions": 0,
+  "batch_generation_total_s": 4334.560811877001,
+  "csv_sha256": {
+    "pilot40_samples.csv": "3bc4c7c61db3967d7db4027b5f98680808ed372b1ac03d889570abaa80102f20",
+    "pilot40_predictions.csv": "ca6be84907e2d6af142f01985a9aa1ced182b75e2c49e61c42e9ae46ace13ca5",
+    "pilot40_accuracy.csv": "e566e3c1eb35158921f1de478137d613b58e95124721f1f082b74fd571f612d1",
+    "pilot40_resource_usage.csv": "37adcd9c7c02c71bd86cf50430198a65d1164d8a0d67e0b4c5d10a1019d77e11"
+  },
+  "metadata_sha256": "1a6a04ef2ce10adc9eed3e8fa9cbb4c7ec761f5787723dc21612e545ab0041fe",
+  "input_log_sha256": "1b033cf6301b6d2476df82291fd7cd009bb9b43d5bffa2f65b2e72dfc20cf583",
+  "batch_log_sha256": "82b05720f928269cbed1dda8de99c2748e37323ce40bb4cf6e69ec05971714ea",
+  "scope": "Quick CPU profile; GPU VRAM not applicable; incomplete queries are not counted as measurements"
+}

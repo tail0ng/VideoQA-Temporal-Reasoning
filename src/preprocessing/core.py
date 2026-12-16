@@ -110,12 +110,15 @@ def process_video(
     video_path: str | Path,
     output_dir: str | Path,
     count: int = NUM_FRAMES,
+    *,
+    include_crops: bool = True,
 ) -> dict[str, Any]:
     """Write sampled frames, 2x2 crops, and ordered A/B inference metadata.
 
     A contains 12 full frames. B contains those same frames plus 48 crops,
     ordered as full, top-left, top-right, bottom-left, bottom-right per sample.
-    Manifest image paths are relative to the output directory.
+    Manifest image paths are relative to the output directory. Set
+    include_crops=False to construct A alone, without paying B's crop cost.
     """
     if type(count) is not int or count != NUM_FRAMES:
         raise ValueError("This study fixes count=12; change the protocol before changing code")
@@ -173,9 +176,10 @@ def process_video(
             }
             samples.append(metadata)
             entries_a.append(full_entry)
-            entries_b.append(full_entry.copy())
+            if include_crops:
+                entries_b.append(full_entry.copy())
 
-            for crop_name, crop in split_2x2(frame).items():
+            for crop_name, crop in (split_2x2(frame).items() if include_crops else ()):
                 crop_path = (
                     root / "crops" / f"frame_{sample_index:02d}_{crop_name}.png"
                 )
@@ -191,7 +195,8 @@ def process_video(
         capture.release()
 
     manifest = {
-        "protocol": "TempCompass 12-midpoint frames, A=12 full, B=12 full+48 2x2 crops",
+        "protocol": ("TempCompass 12-midpoint frames, A=12 full"
+                     + (", B=12 full+48 2x2 crops" if include_crops else "")),
         "video": asdict(info),
         "timestamp_source_note": (
             "Duration is estimated as nominal frame_count/fps. OpenCV seeking and "
@@ -200,9 +205,10 @@ def process_video(
         ),
         "samples": samples,
         "A": entries_a,
-        "B": entries_b,
     }
-    if len(entries_a) != NUM_FRAMES or len(entries_b) != 60:
+    if include_crops:
+        manifest["B"] = entries_b
+    if len(entries_a) != NUM_FRAMES or (include_crops and len(entries_b) != 60):
         raise AssertionError("Incorrect manifest length")
 
     manifest_path = root / "manifest.json"

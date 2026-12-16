@@ -1,0 +1,8 @@
+<|im_start|>system
+Answer with exactly one option letter.<|im_end|>
+<|im_start|>user
+F=full, TL=top-left, TR=top-right, BL=bottom-left, BR=bottom-right.t=1.119175sF<|vision_start|><|image_pad|><|vision_end|>t=3.357524sF<|vision_start|><|image_pad|><|vision_end|>t=5.595874sF<|vision_start|><|image_pad|><|vision_end|>t=7.834223sF<|vision_start|><|image_pad|><|vision_end|>t=10.072573sF<|vision_start|><|image_pad|><|vision_end|>t=12.310922sF<|vision_start|><|image_pad|><|vision_end|>t=14.549271sF<|vision_start|><|image_pad|><|vision_end|>t=16.787621sF<|vision_start|><|image_pad|><|vision_end|>t=19.02597sF<|vision_start|><|image_pad|><|vision_end|>t=21.26432sF<|vision_start|><|image_pad|><|vision_end|>t=23.502669sF<|vision_start|><|image_pad|><|vision_end|>t=25.741019sF<|vision_start|><|image_pad|><|vision_end|>What is the order of events in the video?
+A. A man doing exercise and wind turbines rotating concurrently
+B. A man doing exercise followed by wind turbines rotating
+C. Wind turbines are rotating followed by a man doing exercise<|im_end|>
+<|im_start|>assistant

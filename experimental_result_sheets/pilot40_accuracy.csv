@@ -1,0 +1,10 @@
+run_id,configuration,category,reference_samples,total,correct,incorrect,valid,invalid,missing,accuracy,status,notes
+cpu_quick_20261215T143142855277Z,A,Overall,40,40,31,9,40,0,0,0.775,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,A,Attribute Change,20,20,11,9,20,0,0,0.55,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,A,Event Order,20,20,20,0,20,0,0,1.0,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,B,Overall,40,40,31,9,40,0,0,0.775,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,B,Attribute Change,20,20,11,9,20,0,0,0.55,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,B,Event Order,20,20,20,0,20,0,0,1.0,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,C_prime,Overall,40,40,36,4,40,0,0,0.9,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,C_prime,Attribute Change,20,20,16,4,20,0,0,0.8,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"
+cpu_quick_20261215T143142855277Z,C_prime,Event Order,20,20,20,0,20,0,0,1.0,completed,"Quick CPU low-token profile, one-token greedy; all reference questions included, invalid answers wrong"

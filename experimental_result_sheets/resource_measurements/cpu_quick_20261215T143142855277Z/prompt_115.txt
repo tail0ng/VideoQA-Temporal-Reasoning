@@ -1,0 +1,8 @@
+<|im_start|>system
+Answer with exactly one option letter.<|im_end|>
+<|im_start|>user
+F=full, TL=top-left, TR=top-right, BL=bottom-left, BR=bottom-right.t=0.931667sF<|vision_start|><|image_pad|><|vision_end|>t=2.795sF<|vision_start|><|image_pad|><|vision_end|>t=4.658333sF<|vision_start|><|image_pad|><|vision_end|>t=6.521667sF<|vision_start|><|image_pad|><|vision_end|>t=8.385sF<|vision_start|><|image_pad|><|vision_end|>t=10.248333sF<|vision_start|><|image_pad|><|vision_end|>t=12.111667sF<|vision_start|><|image_pad|><|vision_end|>t=13.975sF<|vision_start|><|image_pad|><|vision_end|>t=15.838333sF<|vision_start|><|image_pad|><|vision_end|>t=17.701667sF<|vision_start|><|image_pad|><|vision_end|>t=19.565sF<|vision_start|><|image_pad|><|vision_end|>t=21.428333sF<|vision_start|><|image_pad|><|vision_end|>What order do the events occur in?
+A. First, a building is being constructed; then, a woman is drinking water.
+B. First, a woman is drinking water; then, a building is being constructed.
+C. Both events happen simultaneously.<|im_end|>
+<|im_start|>assistant
