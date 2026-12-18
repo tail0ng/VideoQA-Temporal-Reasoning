@@ -1,5 +1,55 @@
 \section{Experimental Setup}
-\subsection{Paired comparisons}
-Evaluate A, B and C' on the same eligible question IDs. Report B--A on all valid paired A/B cases, and B--C' only where the visual-token matching criterion succeeds. Distinguish attribute-change and event-order results; report original/counterfactual video pairs only if they survive the sample selection and matching rules. \pending{Insert final sample counts, preprocessing failure policy, and pilot/main split.}
-\subsection{Measures}
-Report multiple-choice accuracy, paired correctness changes, actual visual tokens, preprocessing latency, inference latency, and peak VRAM. Provide numbers of valid questions/videos per condition and missing/matching-failure reasons. For an exploratory 40-question pilot, do not claim representative, statistically decisive improvements without appropriate uncertainty analysis.
+\subsection{TempCompass and contrast pairs}
+TempCompass~\cite{liu2024tempcompass} tests whether a model can
+distinguish videos with similar visual content but different temporal
+properties. Its multiple-choice release contains 1,580 questions over
+410 video variants covering action, speed, direction, attribute change,
+and event order. We chose two aspects for which reversing a sequence
+can change the answer to the same question. For Attribute Change, we
+paired each original clip with its reverse. For Event Order, we paired
+the two sequential arrangements of the same events and excluded
+simultaneous events.
+
+Within each aspect and source group, a pair had to share the question
+and the multiset of option texts while differing in the correct answer
+text. We ignored case, repeated whitespace, and option order during
+matching and retained the original options and labels at inference.
+When several pairs qualified, we chose the lexicographically first
+pair by question indices, breaking ties by question IDs.
+
+The resulting pools contained 48 eligible groups for Attribute Change
+and 19 for Event Order. We joined the rule version
+(\texttt{tempcompass-pilot40-v1}), aspect key
+(\texttt{attribute\_change} or \texttt{order}), and source group ID
+with colons. Within each aspect, we sorted groups by the SHA-256
+digest of this UTF-8 string in ascending order. We took the first
+ten groups per aspect before inspecting predictions. Both members of
+each pair entered the pilot, giving 40 questions on 40 video variants.
+
+\subsection{Scoring and comparison sets}
+We matched CPU predictions to references by question ID. The evaluator
+accepts a single option letter, a unique match to the normalized
+option text, or a consistent letter and text. Missing, ambiguous, or
+malformed answers count as incorrect. We report the percentage of
+questions answered correctly overall and within each aspect. We also
+count contrast pairs for which the model answered both questions
+correctly.
+
+For the CPU comparison, we used one set of question IDs across
+A, B, and C$'$. A preprocessing, inference, or measurement failure
+in any configuration excludes that ID from all three scores.
+We also require positive visual-token counts $T_B$ and $T_{C'}$
+for that question and
+$\lvert T_{C'}-T_B\rvert/T_B \leq 0.05$.
+We compute the match rate over all measured B--C$'$ pairs before
+exclusion. For the GPU profile, only aggregate results were available,
+so we retained the reported denominators and scores.
+
+\subsection{Timing protocol}
+On CPU, we timed frame extraction, cropping, and storage separately
+from image loading, resizing, and prompt encoding for each question.
+Generation time excludes model loading and input preparation.
+We counted each batch of four questions once, yielding ten timings
+per configuration. For the A100, we used the reported medians for
+preprocessing, inference, and total latency. We used the measured
+total because component medians need not sum to the median total.

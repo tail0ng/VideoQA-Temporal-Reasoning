@@ -1,2 +1,109 @@
 \section{Results}
-\pending{Insert verified experimental outputs from the evaluation owner: eligible sample counts, accuracy by condition and aspect, B--A and B--C' deltas, matched-token rates, preprocessing/inference latency and VRAM. No result is assumed.}
+% Source: Kết quả thực nghiệm, rows 295--316 and 442--448.
+% CPU pair counts use the pilot40-v1 pair links and rows 320--439.
+\begin{table}[!b]
+\centering
+\caption{Correct answers (accuracy in \%) and contrast pairs with both answers correct. Change and Order denote Attribute Change and Event Order.}
+\label{tab:pilot-accuracy}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Profile & View & All (40) & Change (20) & Order (20) & Pairs (20) \\
+\midrule
+GPU & A    & 33 (82.5) & 14 (70) & 19 (95)  & 14 \\
+    & B    & 34 (85.0) & 15 (75) & 19 (95)  & 14 \\
+    & C$'$ & 34 (85.0) & 15 (75) & 19 (95)  & 14 \\
+\midrule
+CPU & A    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
+    & B    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
+    & C$'$ & 36 (90.0) & 16 (80) & 20 (100) & 16 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Accuracy by temporal aspect}
+On the A100, B answered one more Attribute Change question correctly
+than A (Table~\ref{tab:pilot-accuracy}). This raised accuracy by
+5 percentage points on that aspect and 2.5 points overall.
+B and C$'$ tied on both aspects. Each configuration answered both
+questions correctly in 5 of 10 Attribute Change pairs and 9 of 10
+Event Order pairs. The summary does not identify the pairs.
+
+On CPU, all 120 predictions were valid and all 40 questions had
+complete measurements. Moving from A to B corrected two errors and
+introduced two, leaving accuracy unchanged. Moving from B to C$'$
+corrected five errors and introduced none. Overall, C$'$ exceeded B
+by 12.5 percentage points.
+
+% GPU: rows 308--310, all questions. Use the reported median total,
+% since the median of a sum need not equal the sum of the medians.
+% CPU: rows 50--169, one observation per question for input preparation
+% and one per distinct batch_id for generation.
+\begin{table}[t]
+\centering
+\caption{Median token counts, latency, and peak memory. CPU generation covers four questions per batch.}
+\label{tab:pilot-cost}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Measure & A & B & C$'$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{GPU \enspace A100 40\,GB, BF16}} \\
+Visual tokens per question & 1,344 & 2,688 & 2,640 \\
+Text tokens per question   & 252 & 588 & 252 \\
+Preprocessing (ms) & 175.83 & 344.60 & 233.11 \\
+Inference (ms) & 557.55 & 1,298.18 & 1,163.26 \\
+Total latency (ms) & 739.67 & 1,655.03 & 1,407.41 \\
+Peak VRAM (MiB) & 16,412 & 17,027 & 16,891 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{CPU \enspace NF4 quick, eight threads}} \\
+Visual tokens per question & 48 & 240 & 240 \\
+Preprocessing (ms/question) & 264.30 & 322.68 & 253.75 \\
+Input processing (ms/question) & 52.93 & 119.69 & 62.69 \\
+Generation (s/batch) & 100.59 & 182.27 & 153.48 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Visual tokens and latency}
+On the A100, adding crops doubled the median visual-token count
+and raised median inference latency to 2.33 times that of A
+(Table~\ref{tab:pilot-cost}). B used 48 more visual tokens than
+C$'$ at the median, a gap of 1.79\% relative to B. Median inference
+took 134.92\,ms longer for B. These are differences between
+aggregate medians. The GPU summary does not establish which
+questions met the 5\% threshold.
+
+\begin{figure}[t]
+\centering
+\footnotesize
+% A common linear scale in seconds. Endpoints are observed extrema.
+\setlength{\unitlength}{1.65pt}
+\newcommand{\batchrange}[5]{%
+  \put(84,#1){\makebox(0,0)[r]{#2}}%
+  \put(#3,#1){\color[HTML]{30756E}\rule[-0.7pt]{\dimexpr #5\unitlength-#3\unitlength\relax}{1.4pt}}%
+  \put(#3,#1){\rule[-2.5pt]{0.5pt}{5pt}}%
+  \put(#5,#1){\rule[-2.5pt]{0.5pt}{5pt}}%
+  \put(#4,#1){\circle*{3.5}}%
+  \put(199,#1){\makebox(0,0)[l]{#4}}}
+\begin{picture}(145,43)(70,-8)
+  \linethickness{0.35pt}
+  \textcolor[gray]{0.83}{\multiput(90,0)(20,0){6}{\line(0,1){31}}}
+  \put(90,0){\line(1,0){100}}
+  \newcommand{\ticklabel}[1]{\put(#1,-5){\makebox(0,0){#1}}}
+  \ticklabel{90}\ticklabel{110}\ticklabel{130}
+  \ticklabel{150}\ticklabel{170}\ticklabel{190}
+  \batchrange{26}{A}{93.45}{100.59}{107.42}
+  \batchrange{16}{B}{172.55}{182.27}{189.62}
+  \batchrange{6}{C$'$}{145.09}{153.48}{159.23}
+  \put(199,33){\makebox(0,0)[l]{Median}}
+\end{picture}
+\caption{CPU generation latency in seconds per batch of four questions.
+Dots mark medians and lines span the fastest to slowest of ten batches
+per configuration.}
+\label{fig:batch-latency}
+\end{figure}
+
+On CPU, B and C$'$ each used exactly 240 visual tokens on every
+question. All 40 comparisons passed the token check, with zero
+relative error. At this budget, the median batch took 28.80\,s
+longer under B than under C$'$. Even the fastest B batch took
+longer than the slowest C$'$ batch (Fig.~\ref{fig:batch-latency}).
