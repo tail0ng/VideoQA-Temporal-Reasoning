@@ -1,0 +1,4 @@
+run_id,category,reference_samples,valid_samples,correct_A,correct_B,correct_C_prime,accuracy_A,accuracy_B,accuracy_C_prime,delta_B_minus_A_pp,delta_B_minus_C_prime_pp,token_pairs_measured,token_pairs_matched,token_match_rate,max_token_relative_error
+cpu_quick_20261215T143142855277Z,Overall,40,40,31,31,36,0.775,0.775,0.9,0.0,-12.5,40,40,1.0,0.0
+cpu_quick_20261215T143142855277Z,Attribute Change,20,20,11,11,16,0.55,0.55,0.8,0.0,-25.0,20,20,1.0,0.0
+cpu_quick_20261215T143142855277Z,Event Order,20,20,20,20,20,1.0,1.0,1.0,0.0,0.0,20,20,1.0,0.0

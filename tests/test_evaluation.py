@@ -4,6 +4,7 @@ import json
 import pytest
 
 from src.evaluation.evaluate import evaluate_prediction, evaluate_predictions, read_predictions
+from src.evaluation.paired import export_paired
 
 
 CHOICES = [{"label": "A", "text": "opening"}, {"label": "B", "text": "closing"},
@@ -134,3 +135,56 @@ def test_duplicate_reference_ids_are_rejected(tmp_path, questions):
     path.touch()
     with pytest.raises(ValueError, match="duplicate question_id"):
         evaluate_predictions(path, questions)
+
+
+@pytest.fixture
+def paired_sheets(tmp_path):
+    samples = ["question_id,video_id,category,ground_truth"]
+    keys = "run_id,configuration,question_id,video_id,category,status"
+    predictions = [keys + ",prediction,is_valid,is_correct"]
+    resources = [keys + ",visual_tokens,inference_time_s,peak_vram_mib"]
+    for i in range(1, 6):
+        category = "Attribute Change" if i < 3 else "Event Order"
+        sample = f"q{i},v{i},{category}"
+        samples.append(f"{sample},A. opening")
+        for config in ("A", "B", "C_prime"):
+            key = f"run,{config},{sample}"
+            score = {"A": "?,false,false", "B": "A,true,true", "C_prime": "B,true,false"}[config]
+            if (i, config) != (3, "A"):
+                status = "failed" if (i, config) == (4, "B") else "completed"
+                predictions.append(f"{key},{status},{score}")
+            tokens = {1: 105, 2: 106, 5: ""}.get(i, 100) if config == "C_prime" else 100
+            resources.append(f"{key},completed,{tokens},0.8,500")
+    resources[1:] = reversed(resources[1:])
+    for name, rows in (("samples", samples), ("predictions", predictions), ("resource_usage", resources)):
+        (tmp_path / f"pilot40_{name}.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_common_denominator_and_token_threshold(paired_sheets):
+    overall, change, order = export_paired(paired_sheets)
+    assert overall["reference_samples"] == 5
+    assert overall["valid_samples"] == change["valid_samples"] == 1
+    assert [overall[f"accuracy_{k}"] for k in ("A", "B", "C_prime")] == [0, 1, 0]
+    assert overall["delta_B_minus_A_pp"] == overall["delta_B_minus_C_prime_pp"] == 100
+    assert overall["token_match_rate"] == 3 / 4
+    assert change["token_match_rate"] == 1 / 2
+    assert order["valid_samples"] == 0 and order["accuracy_B"] is None
+    assert order["delta_B_minus_A_pp"] is None
+    with (paired_sheets / "pilot40_results.csv").open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 15
+    assert [r["question_id"] for r in rows if r["eligible"] == "true"] == ["q1"] * 3
+    assert all(r["exclusion_reason"] for r in rows if r["eligible"] == "false")
+    assert rows[2]["token_match_relative_error"] == "0.05"
+    assert rows[2]["peak_vram_mib"] == "500" and rows[2]["inference_time_s"] == "0.8"
+
+
+@pytest.mark.parametrize("duplicate", [True, False])
+def test_reject_ambiguous_results(paired_sheets, duplicate):
+    path = paired_sheets / "pilot40_predictions.csv"
+    data = path.read_text(encoding="utf-8")
+    data = data + data.splitlines()[1] if duplicate else data.replace("run,", "other,", 1)
+    path.write_text(data, encoding="utf-8")
+    with pytest.raises(ValueError, match="Duplicate" if duplicate else "run_id"):
+        export_paired(paired_sheets)

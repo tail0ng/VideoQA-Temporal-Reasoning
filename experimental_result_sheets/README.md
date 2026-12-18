@@ -46,8 +46,8 @@ Kết quả ngân sách gốc đã hoàn thành trước khi đổi profile đư
 Các bảng `cpu_inputs_...` bên dưới mô tả phép đo ngân sách gốc đã lưu lịch sử;
 `src/inference/run_quick_cpu.py` và log `cpu_quick_...` ghi cấu hình nhanh hiện tại.
 
-Bốn phần được lưu thành bốn CSV độc lập để có thể nhập vào bốn sheet trong
-Excel hoặc Google Sheets. Các file dùng UTF-8, dấu phẩy và một dòng tiêu đề.
+Mỗi CSV có thể nhập vào một sheet trong Excel hoặc Google Sheets.
+Các file dùng UTF-8, dấu phẩy và một dòng tiêu đề.
 
 | Phần | File | Số dòng dữ liệu |
 | --- | --- | --- |
@@ -55,6 +55,8 @@ Excel hoặc Google Sheets. Các file dùng UTF-8, dấu phẩy và một dòng 
 | Predictions | `pilot40_predictions.csv` | 120 |
 | Accuracy | `pilot40_accuracy.csv` | 9 |
 | Resource Usage | `pilot40_resource_usage.csv` | 120 |
+| Kết quả từng lượt | [pilot40_results.csv](pilot40_results.csv) | 120 |
+| So sánh cùng tập câu hỏi | [pilot40_paired_summary.csv](pilot40_paired_summary.csv) | 3 |
 
 Samples giữ nguyên 40 câu hỏi đã chọn: 20 Attribute Change và 20 Event Order.
 Predictions chứa đầu ra model của những lượt đã hoàn thành; những lượt chưa
@@ -71,6 +73,25 @@ Các cấu hình theo thiết kế trong `paper/sections/methodology.tex`:
   visual token với B. CLI preprocessing xuất A/B; script đo tài nguyên tạo thêm
   C′ trong RAM và kiểm tra số token qua processor thực tế.
 
+## So sánh A/B/C′ trên cùng tập câu hỏi
+
+Từ thư mục gốc, chạy `.venv/bin/python -m src.evaluation.paired` để tạo lại
+hai CSV cuối từ Samples, Predictions và Resource Usage. Có thể dùng
+`--root PATH` để chọn thư mục chứa ba CSV nguồn của một lần chạy.
+
+Script ghép theo `question_id` và `configuration` trong cùng `run_id` và
+`profile`. Mỗi câu có ba dòng chi tiết. Cột `status` ghi trạng thái prediction,
+`resource_status` ghi trạng thái đo tài nguyên. Câu được tính vào `valid_samples`
+khi cả ba cấu hình đều hoàn tất ở cả hai bảng và số token B, C′ dương,
+có độ lệch tương đối không quá 5%. Các câu bị loại vẫn có `eligible=false`
+và `exclusion_reason`. Đáp án đã sinh nhưng sai định dạng vẫn tính sai theo
+`is_correct` của evaluator.
+
+Cả ba Accuracy và hai chênh lệch dùng chung các ID đủ điều kiện trong từng
+nhóm. Accuracy và `token_match_rate` là tỷ lệ từ 0 đến 1. Hai cột `delta_*_pp`
+biểu thị điểm phần trăm. Mức ghép token được tính trên tất cả cặp B–C′ đo được
+trước khi loại câu, kể cả cặp vượt ngưỡng. Tỷ lệ có mẫu số bằng 0 để trống.
+
 ## Samples và Predictions
 
 Samples chứa ID câu hỏi/video, nhóm câu hỏi, đáp án chuẩn và đường dẫn video
@@ -84,8 +105,8 @@ mới. Ghi đầu ra nguyên văn vào `prediction`; lấy `prediction_label`, `
 Dùng `status` là `pending`, `completed` hoặc `failed`; ghi lý do lỗi vào `error`.
 `completed` biểu thị đã chạy xong, kể cả khi câu trả lời không hợp lệ.
 
-Evaluator hiện yêu cầu `question_id` duy nhất trong một file. Trước khi gọi
-CLI, lọc Predictions theo đúng một `run_id` và một `configuration`, rồi xuất
+CLI `src.evaluation.evaluate` yêu cầu `question_id` duy nhất trong một file.
+Trước khi gọi CLI này, lọc Predictions theo một `run_id` và một `configuration`, rồi xuất
 `question_id,prediction` thành CSV riêng. Không truyền trực tiếp file 120 dòng
 vào evaluator. Đối chiếu kết quả theo ID, không theo thứ tự dòng.
 
