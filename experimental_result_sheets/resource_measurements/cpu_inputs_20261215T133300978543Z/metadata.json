@@ -1,0 +1,204 @@
+{
+  "run_id": "cpu_inputs_20261215T133300978543Z",
+  "started_at_utc": "2026-12-15T13:33:00.978543+00:00",
+  "python": "3.11.18",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "repeats": 3,
+  "packages": {
+    "opencv-python": "4.11.0.86",
+    "numpy": "2.2.6",
+    "torch": "2.7.1",
+    "transformers": "4.52.4",
+    "Pillow": "11.2.1"
+  },
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "samples_sha256": "3bc4c7c61db3967d7db4027b5f98680808ed372b1ac03d889570abaa80102f20",
+  "source_sha256": {
+    "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/src/evaluation/measure_resources.py": "2952c3b57a08c6ebb1cf5a4df8699d5d0b5a13d022c41b65d6bb205d7c5768f5",
+    "src/preprocessing/core.py": "58cd92900adf99dbeb4bde0337905236f54d5b76e2c0d168f8e098ac4a0b708b",
+    "configs/qwen2_5_vl_7b_processor/preprocessor_config.json": "f2058c716eef96ccaed1cc1e2d0c08306b62586d535b28d9d08e691b2fab7ca0"
+  },
+  "processor_source": {
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/resolve/cc594898137f460bfe9f0759e9844b3ce807cfb5/preprocessor_config.json"
+  },
+  "videos": {
+    "1055981522": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1055981522.mp4",
+      "sha256": "aab794d1eed6a3a61b1eff99beebbec03796bf274e01eba432da64582f872062"
+    },
+    "1055981522_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1055981522_reverse.mp4",
+      "sha256": "108dd42f649d3ad75f828dd0c1e84fb0c87cdc22685846d43d8f67055f706436"
+    },
+    "1077575504": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1077575504.mp4",
+      "sha256": "0ce52ac2836ac33025b0e96d1c1bb1340c12819174a15a80e7d021965eb7eac9"
+    },
+    "1077575504_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1077575504_reverse.mp4",
+      "sha256": "323e153e810009b9b5bfb0cddb347995d4d1ab7562b000ab4f80383449aae303"
+    },
+    "1025623079": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1025623079.mp4",
+      "sha256": "c62acaa9a19626ce679ecddfd7aad9faf7796f35394ead6eb03e8619628920d3"
+    },
+    "1025623079_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1025623079_reverse.mp4",
+      "sha256": "2b1bf68f1231a6a801a1e2360ac7e02a1a57558a28d5e2069d1b45e340ded153"
+    },
+    "1086105089": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086105089.mp4",
+      "sha256": "a661a598075deb991db507c17101ef4a299746f3713528114ecdc2679e011958"
+    },
+    "1086105089_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086105089_reverse.mp4",
+      "sha256": "b6726fc18547ef3bf6b58ac15d64fcb920de686e4877639885888e7db481a6ba"
+    },
+    "1060403198": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1060403198.mp4",
+      "sha256": "d21de3107f186510149c9022ee91ec8675c8395919cfc97990fbfa8cca07d9d0"
+    },
+    "1060403198_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1060403198_reverse.mp4",
+      "sha256": "1501e6b902410c1dce969a25829f33cf96b5b829b2d614070441fd10b09126dc"
+    },
+    "1091143117": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1091143117.mp4",
+      "sha256": "6c067fd8f68da39abbb362fd02ad01cd8b1fc5a916e170479b24bcaa061bf243"
+    },
+    "1091143117_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1091143117_reverse.mp4",
+      "sha256": "9169af15a30e4b55c6000b484ff06d471b9670031bc63cf238192771b87e71e9"
+    },
+    "1099116143": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1099116143.mp4",
+      "sha256": "3f019e2e73659ae56c863a629be46d159866eb703fd85d220dfb954916f68851"
+    },
+    "1099116143_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1099116143_reverse.mp4",
+      "sha256": "8ab584a8fd4ba03564fbeeebf0075b5bc07f66a7a38cabc5a4ff0165440f2a0e"
+    },
+    "1099984801": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1099984801.mp4",
+      "sha256": "f4347d42a48e4c484e07930211aeb5ed97e82ee3e3adab37a4127c4d1e9d2633"
+    },
+    "1099984801_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1099984801_reverse.mp4",
+      "sha256": "1d1022f386c8a30009c84047deaa84621aa86a4c8f4587f4eb79ea39221a13f6"
+    },
+    "1059815936": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1059815936.mp4",
+      "sha256": "6f109ff7a5738ec56f87f566807e846893f99a3bae7362d6f872026f9223175f"
+    },
+    "1059815936_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1059815936_reverse.mp4",
+      "sha256": "999426bf6f1f38b28660a80beb28bd73b5fce2763ad50ca96ac3535c4a186bc4"
+    },
+    "1098153561": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1098153561.mp4",
+      "sha256": "134c6db336644b57cbcfad84a2849012efe3f04e379cddd239414180dc64ed07"
+    },
+    "1098153561_reverse": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1098153561_reverse.mp4",
+      "sha256": "eb76edc8cf8a96f3cc073e3be5bdc4074ab2ff261dd69fa26a037068644f9aa2"
+    },
+    "1053758117_1055413730_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1053758117_1055413730_1.mp4",
+      "sha256": "0d10306758996a9ac49380a75facfa681b16a7b7e747d8c1b0f7090352e17c04"
+    },
+    "1053758117_1055413730_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1053758117_1055413730_2.mp4",
+      "sha256": "bb061fa069bb889ac0d9f6f481ad5281dd325eecc7d08dbd4136b601f44b086e"
+    },
+    "1024867412_1034049020_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1024867412_1034049020_1.mp4",
+      "sha256": "c9d608d9e44a1a8978fd874db9374f838de5115a012e65efd7983c7d81dccee0"
+    },
+    "1024867412_1034049020_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1024867412_1034049020_2.mp4",
+      "sha256": "f2b6172bbd987f2c11e3c69952fab86c60a6f82d132e8dfbb726643452b822ca"
+    },
+    "1055413730_1055973887_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1055413730_1055973887_1.mp4",
+      "sha256": "86162a4a19aa3dc03bea704f094b86febce9db347776f9e7f4f43f0095d1d6f5"
+    },
+    "1055413730_1055973887_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1055413730_1055973887_2.mp4",
+      "sha256": "516e3b1d7a1fb6abecf88ac67b485485d87776b5b34735ed60fec7da2126d59b"
+    },
+    "1058907236_1021488277_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1058907236_1021488277_1.mp4",
+      "sha256": "be4494ea2761ec383d4163aad9a11ae760db24d929d4a5f0fcd513f2a0626b00"
+    },
+    "1058907236_1021488277_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1058907236_1021488277_2.mp4",
+      "sha256": "90016c6910d913b9cbeeb6b5ad818466d0e69c69182f7b9f5dce60e6d94c7297"
+    },
+    "1034736653_1043054206_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1034736653_1043054206_1.mp4",
+      "sha256": "6b33fdd86869ab894cf4da6ab3d667e7bfd0352e61b0ea2d5b620e52b361a90d"
+    },
+    "1034736653_1043054206_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1034736653_1043054206_2.mp4",
+      "sha256": "9518484e62c33e211a4c8e8dd085040562887a5442520a0d53165211f876ea10"
+    },
+    "1054717541_1047368344_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1054717541_1047368344_1.mp4",
+      "sha256": "7e07df2f40909426322150f4fd43f91c01d3cebfe6e02748188b21f167382e7e"
+    },
+    "1054717541_1047368344_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1054717541_1047368344_2.mp4",
+      "sha256": "a9706a1be578d7f650f016c48fb1d3425eeb10e0c49f92b2a3ad99f1f533db4f"
+    },
+    "1086423566_1094782389_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086423566_1094782389_1.mp4",
+      "sha256": "0d9a7a6b86c1afae071d8249902d3b58a8179405ddf90a80f03b5f445d5e4e62"
+    },
+    "1086423566_1094782389_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086423566_1094782389_2.mp4",
+      "sha256": "3fd3bf8fb9de33b5ac0ea52f6c329a92fe8ab94bfb83d5caa706e67d3fe748af"
+    },
+    "1086105089_1085910917_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086105089_1085910917_1.mp4",
+      "sha256": "4b92d44d52bec86742982a83988c2b412c71928e44209a06e2c4d334c0b41ffe"
+    },
+    "1086105089_1085910917_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1086105089_1085910917_2.mp4",
+      "sha256": "f949b9949ee5ecd4d1657e895f54d1d01130a20b4cd0a09d59bb9711a1689f94"
+    },
+    "1067268406_1067427023_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1067268406_1067427023_1.mp4",
+      "sha256": "ee284cc386aa0e60c0ac5bcf7de8d3f562d65c5c805d32010f617d7e0eaef43d"
+    },
+    "1067268406_1067427023_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1067268406_1067427023_2.mp4",
+      "sha256": "923b1d99e7d3d71beabacb01398c38a165f35515addc5042a76621e0e9754be3"
+    },
+    "1067268403_1064645467_1": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1067268403_1064645467_1.mp4",
+      "sha256": "e4c77fa16edf715a4f6ae7db5af7dfcd7d4bf870ed9f063c78c1e40ea50b91b0"
+    },
+    "1067268403_1064645467_2": {
+      "path": "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/data/tempcompass/videos/1067268403_1064645467_2.mp4",
+      "sha256": "f893d491d90957430c775cffba4effeb298f45576ee58e175f13dfe5fec4bcbf"
+    }
+  },
+  "preprocessing_scope": "Per configuration: inspect/decode/write PNGs and manifest; A/C_prime write 12 full frames, B writes 12 full + 48 crops; C_prime resizing is in processor_time_s",
+  "processor_scope": "PNG loading to RGB PIL + actual Qwen2VLImageProcessor numpy tensors; C_prime includes search and BICUBIC resize; no prompt/tokenizer/model/generation",
+  "cache_policy": "Fresh process per video/configuration; processor loaded before trials; fresh output directory per trial; OS cache not flushed; PNGs deleted after measurement",
+  "aggregation": "Median wall/CPU time; maximum lifetime peak RSS across repeats; grids/counts/byte sizes must be consistent",
+  "rss_scope": "Linux ru_maxrss in MiB, includes Python/torch/transformers imports and processor tensors; process shared across repeats of ONE configuration; excludes parent; not GPU VRAM",
+  "C_prime_resize": "Scale proposed from measured B/A token ratio, then probes +/-1% through 30%; acceptance verified on complete actual processor grids at <=5% relative mismatch",
+  "unmeasured": {
+    "inference_time_s": "Model weights not loaded; no model inference implementation",
+    "peak_vram_mib": "CUDA unavailable",
+    "precision": "Model not loaded; processor dtype is recorded separately"
+  },
+  "finished_at_utc": "2026-12-15T13:41:25.521844+00:00",
+  "resource_csv": "experimental_result_sheets/pilot40_resource_usage.csv",
+  "resource_csv_sha256": "3997c9b375b3533bd4e6cd3daf4f40069855c7936e5e796e2133bf29959338a1",
+  "trials_sha256": "037df170a8a5d6ec1f9d9f9a8ae0b07c2969fb0a5279a980e39b335bd046a9c6"
+}

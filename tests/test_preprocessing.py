@@ -186,6 +186,21 @@ class PreprocessingTests(unittest.TestCase):
                 manifest["video"]["frame_count"] / manifest["video"]["fps_nominal"],
             )
 
+    def test_a_only_avoids_crops_and_preserves_default_sampled_pixels(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            video = root / "sample.avi"
+            self._write_video(video, frame_count=48)
+            full = process_video(video, root / "both")
+            a_only = process_video(video, root / "a", include_crops=False)
+            self.assertEqual(a_only["A"], full["A"])
+            self.assertNotIn("B", a_only)
+            self.assertFalse((root / "a" / "crops").exists())
+            self.assertEqual(len(list((root / "a").rglob("*.png"))), 12)
+            for entry in full["A"]:
+                self.assertEqual((root / "a" / entry["image_path"]).read_bytes(),
+                                 (root / "both" / entry["image_path"]).read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

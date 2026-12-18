@@ -1,0 +1,41 @@
+question_id,video_id,category,ground_truth,video_path
+1055981522:attribute_change:0,1055981522,Attribute Change,C. turning into spheres,data/tempcompass/videos/1055981522.mp4
+1055981522_reverse:attribute_change:0,1055981522_reverse,Attribute Change,D. turning into cubes,data/tempcompass/videos/1055981522_reverse.mp4
+1077575504:attribute_change:0,1077575504,Attribute Change,B. growing,data/tempcompass/videos/1077575504.mp4
+1077575504_reverse:attribute_change:0,1077575504_reverse,Attribute Change,D. disappearing,data/tempcompass/videos/1077575504_reverse.mp4
+1025623079:attribute_change:0,1025623079,Attribute Change,D. collapsing,data/tempcompass/videos/1025623079.mp4
+1025623079_reverse:attribute_change:0,1025623079_reverse,Attribute Change,B. growing taller,data/tempcompass/videos/1025623079_reverse.mp4
+1086105089:attribute_change:0,1086105089,Attribute Change,A. being constructed,data/tempcompass/videos/1086105089.mp4
+1086105089_reverse:attribute_change:0,1086105089_reverse,Attribute Change,C. demolishing,data/tempcompass/videos/1086105089_reverse.mp4
+1060403198:attribute_change:0,1060403198,Attribute Change,A. increasing height,data/tempcompass/videos/1060403198.mp4
+1060403198_reverse:attribute_change:0,1060403198_reverse,Attribute Change,B. decreasing height,data/tempcompass/videos/1060403198_reverse.mp4
+1091143117:attribute_change:0,1091143117,Attribute Change,A. from closed to open,data/tempcompass/videos/1091143117.mp4
+1091143117_reverse:attribute_change:0,1091143117_reverse,Attribute Change,D. from open to closed,data/tempcompass/videos/1091143117_reverse.mp4
+1099116143:attribute_change:0,1099116143,Attribute Change,B. White foam appears on the surface,data/tempcompass/videos/1099116143.mp4
+1099116143_reverse:attribute_change:0,1099116143_reverse,Attribute Change,A. White foam disappears from the surface,data/tempcompass/videos/1099116143_reverse.mp4
+1099984801:attribute_change:0,1099984801,Attribute Change,B. getting darker,data/tempcompass/videos/1099984801.mp4
+1099984801_reverse:attribute_change:0,1099984801_reverse,Attribute Change,C. getting brighter,data/tempcompass/videos/1099984801_reverse.mp4
+1059815936:attribute_change:0,1059815936,Attribute Change,A. changing from a wrinkled paper ball into a flattened sheet,data/tempcompass/videos/1059815936.mp4
+1059815936_reverse:attribute_change:0,1059815936_reverse,Attribute Change,C. changing from a flattened sheet into a wrinkled paper ball,data/tempcompass/videos/1059815936_reverse.mp4
+1098153561:attribute_change:0,1098153561,Attribute Change,C. changing color from green to red,data/tempcompass/videos/1098153561.mp4
+1098153561_reverse:attribute_change:0,1098153561_reverse,Attribute Change,D. changing color from red to green,data/tempcompass/videos/1098153561_reverse.mp4
+1053758117_1055413730_1:order:0,1053758117_1055413730_1,Event Order,C. The digital brain is spinning and then the earth is spinning.,data/tempcompass/videos/1053758117_1055413730_1.mp4
+1053758117_1055413730_2:order:0,1053758117_1055413730_2,Event Order,C. The earth is spinning and then the digital brain is spinning.,data/tempcompass/videos/1053758117_1055413730_2.mp4
+1024867412_1034049020_1:order:0,1024867412_1034049020_1,Event Order,"A. A dog is driving, then a girl is walking on the street",data/tempcompass/videos/1024867412_1034049020_1.mp4
+1024867412_1034049020_2:order:0,1024867412_1034049020_2,Event Order,"A. A girl is walking on the street, then a dog is driving",data/tempcompass/videos/1024867412_1034049020_2.mp4
+1055413730_1055973887_1:order:0,1055413730_1055973887_1,Event Order,"B. The earth is spinning, then the fire ball is expanding",data/tempcompass/videos/1055413730_1055973887_1.mp4
+1055413730_1055973887_2:order:0,1055413730_1055973887_2,Event Order,"B. The fire ball is expanding, then the earth is spinning",data/tempcompass/videos/1055413730_1055973887_2.mp4
+1058907236_1021488277_1:order:0,1058907236_1021488277_1,Event Order,B. A squirrel is foraging and then a person is picking up a pineapple,data/tempcompass/videos/1058907236_1021488277_1.mp4
+1058907236_1021488277_2:order:0,1058907236_1021488277_2,Event Order,B. A person is picking up a pineapple and then a squirrel is foraging,data/tempcompass/videos/1058907236_1021488277_2.mp4
+1034736653_1043054206_1:order:0,1034736653_1043054206_1,Event Order,"B. Women running, then cars racing",data/tempcompass/videos/1034736653_1043054206_1.mp4
+1034736653_1043054206_2:order:0,1034736653_1043054206_2,Event Order,"C. Cars racing, then women running",data/tempcompass/videos/1034736653_1043054206_2.mp4
+1054717541_1047368344_1:order:0,1054717541_1047368344_1,Event Order,A. a person is kneading dough followed by a girl jumping into water,data/tempcompass/videos/1054717541_1047368344_1.mp4
+1054717541_1047368344_2:order:0,1054717541_1047368344_2,Event Order,B. a girl jumping into water followed by a person kneading dough,data/tempcompass/videos/1054717541_1047368344_2.mp4
+1086423566_1094782389_1:order:0,1086423566_1094782389_1,Event Order,"C. Foods are added into a bowl, and then a dog is giving a high five to a woman",data/tempcompass/videos/1086423566_1094782389_1.mp4
+1086423566_1094782389_2:order:0,1086423566_1094782389_2,Event Order,"A. A dog is giving a high five to a woman, and then foods are added into a bowl",data/tempcompass/videos/1086423566_1094782389_2.mp4
+1086105089_1085910917_1:order:0,1086105089_1085910917_1,Event Order,"A. First, a building is being constructed; then, a woman is drinking water.",data/tempcompass/videos/1086105089_1085910917_1.mp4
+1086105089_1085910917_2:order:0,1086105089_1085910917_2,Event Order,"B. First, a woman is drinking water; then, a building is being constructed.",data/tempcompass/videos/1086105089_1085910917_2.mp4
+1067268406_1067427023_1:order:0,1067268406_1067427023_1,Event Order,"A. a white car is driving, then snow particles are melting",data/tempcompass/videos/1067268406_1067427023_1.mp4
+1067268406_1067427023_2:order:0,1067268406_1067427023_2,Event Order,"B. snow particles are melting, then a white car is driving",data/tempcompass/videos/1067268406_1067427023_2.mp4
+1067268403_1064645467_1:order:0,1067268403_1064645467_1,Event Order,C. Wind turbines are rotating followed by a man doing exercise,data/tempcompass/videos/1067268403_1064645467_1.mp4
+1067268403_1064645467_2:order:0,1067268403_1064645467_2,Event Order,B. A man doing exercise followed by wind turbines rotating,data/tempcompass/videos/1067268403_1064645467_2.mp4

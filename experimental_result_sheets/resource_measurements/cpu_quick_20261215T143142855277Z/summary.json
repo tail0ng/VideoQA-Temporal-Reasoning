@@ -1,0 +1,61 @@
+{
+  "A": {
+    "total": 40,
+    "correct": 31,
+    "incorrect": 9,
+    "valid": 40,
+    "invalid": 0,
+    "missing": 0,
+    "accuracy": 0.775
+  },
+  "B": {
+    "total": 40,
+    "correct": 31,
+    "incorrect": 9,
+    "valid": 40,
+    "invalid": 0,
+    "missing": 0,
+    "accuracy": 0.775
+  },
+  "C_prime": {
+    "total": 40,
+    "correct": 36,
+    "incorrect": 4,
+    "valid": 40,
+    "invalid": 0,
+    "missing": 0,
+    "accuracy": 0.9
+  },
+  "resources": {
+    "A": {
+      "batches": 10,
+      "questions": 40,
+      "visual_tokens": 48,
+      "median_batch_latency_s": 100.58844687999999,
+      "max_inference_rss_mib": 10068.7265625,
+      "median_preprocessing_s": 0.26430203650033945,
+      "median_processor_s": 0.05292540899972664,
+      "generation_total_s": 1003.4157470360005
+    },
+    "B": {
+      "batches": 10,
+      "questions": 40,
+      "visual_tokens": 240,
+      "median_batch_latency_s": 182.2739589445,
+      "max_inference_rss_mib": 8277.02734375,
+      "median_preprocessing_s": 0.3226755409996258,
+      "median_processor_s": 0.11969370650012934,
+      "generation_total_s": 1810.4759528959994
+    },
+    "C_prime": {
+      "batches": 10,
+      "questions": 40,
+      "visual_tokens": 240,
+      "median_batch_latency_s": 153.47643717200026,
+      "max_inference_rss_mib": 7817.453125,
+      "median_preprocessing_s": 0.2537452044998645,
+      "median_processor_s": 0.06269019150022359,
+      "generation_total_s": 1520.6691119450006
+    }
+  }
+}

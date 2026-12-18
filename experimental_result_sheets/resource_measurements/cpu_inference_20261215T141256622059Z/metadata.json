@@ -1,0 +1,83 @@
+{
+  "run_id": "cpu_inference_20261215T141256622059Z",
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "device": "cpu",
+  "threads": 8,
+  "torch": "2.7.1+cu126",
+  "transformers": "4.57.6",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "available_logical_cpus": 16,
+  "bitsandbytes": "0.48.2",
+  "requested_precision": "NF4 double quant; BF16 nonquantized weights; FP32 4bit compute",
+  "max_new_tokens": 8,
+  "do_sample": false,
+  "attention_implementation": "sdpa",
+  "warmup": "none; first measured query includes lazy initialization",
+  "cpu_quantization": "Native bitsandbytes default kernel in block-aligned <=262144-element chunks; library double quantization unchanged",
+  "latency_scope": "Only model.generate; excludes weight loading, video/processor preparation and decode",
+  "rss_scope": "Process RSS sampled every 25ms during generation; includes model and inputs; not VRAM",
+  "source_sha256": {
+    "/home/kiet/Year-3/Introduction to Research Method/VideoQA-Temporal-Reasoning/src/inference/run_cpu.py": "776ba790e2e54cb789ea3f0bad688c473d21a3ae3e8d4f15407b42b1ce6f07f2",
+    "src/inference/cpu_quantization.py": "52a846d483b7f3cfbc7f6b2440477f1b90833d00634e74a0891a568f24456a04",
+    "src/preprocessing/core.py": "58cd92900adf99dbeb4bde0337905236f54d5b76e2c0d168f8e098ac4a0b708b",
+    "src/evaluation/evaluate.py": "be9a0e6159981d89579adc6e39f668742279c07080e756b9049f2a180ca85212"
+  },
+  "started_at_utc": "2026-12-15T14:12:59.948204+00:00",
+  "status": "superseded_by_user_approved_quick_profile",
+  "model_load_time_s": 130.9600727889997,
+  "quantized_linear_layers": 358,
+  "parameter_dtypes": [
+    "torch.bfloat16",
+    "torch.uint8"
+  ],
+  "observed_quantization": {
+    "quant_types": [
+      "nf4"
+    ],
+    "double_quant_states": [
+      true
+    ],
+    "compute_dtypes": [
+      "torch.float32"
+    ],
+    "nonquantized_parameter_dtypes": [
+      "torch.bfloat16"
+    ]
+  },
+  "precision": "NF4 double quant; nonquantized=torch.bfloat16; linear_compute=torch.float32",
+  "processor_class": "Qwen2_5_VLProcessor",
+  "image_processor_class": "Qwen2VLImageProcessor",
+  "image_processor_config": {
+    "_processor_class": "Qwen2_5_VLProcessor",
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "min_pixels": 3136,
+    "max_pixels": 12845056,
+    "size": {
+      "shortest_edge": 3136,
+      "longest_edge": 12845056
+    },
+    "do_resize": true,
+    "resample": 3,
+    "do_rescale": true,
+    "rescale_factor": 0.00392156862745098,
+    "do_normalize": true,
+    "image_mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "image_std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ],
+    "patch_size": 14,
+    "temporal_patch_size": 2,
+    "merge_size": 2,
+    "do_convert_rgb": true
+  },
+  "worker_exit_code": -15,
+  "ended_at_utc": "2026-12-15T14:25:16.858456+00:00",
+  "reason": "User approved reducing visual tokens for faster measurement; completed native results preserved"
+}

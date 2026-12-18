@@ -1,0 +1,9 @@
+<|im_start|>system
+Answer with exactly one option letter.<|im_end|>
+<|im_start|>user
+F=full, TL=top-left, TR=top-right, BL=bottom-left, BR=bottom-right.t=0.311667sF<|vision_start|><|image_pad|><|vision_end|>t=0.935sF<|vision_start|><|image_pad|><|vision_end|>t=1.558333sF<|vision_start|><|image_pad|><|vision_end|>t=2.181667sF<|vision_start|><|image_pad|><|vision_end|>t=2.805sF<|vision_start|><|image_pad|><|vision_end|>t=3.428333sF<|vision_start|><|image_pad|><|vision_end|>t=4.051667sF<|vision_start|><|image_pad|><|vision_end|>t=4.675sF<|vision_start|><|image_pad|><|vision_end|>t=5.298333sF<|vision_start|><|image_pad|><|vision_end|>t=5.921667sF<|vision_start|><|image_pad|><|vision_end|>t=6.545sF<|vision_start|><|image_pad|><|vision_end|>t=7.168333sF<|vision_start|><|image_pad|><|vision_end|>What is happening to the pink liquid?
+A. White foam disappears from the surface
+B. White foam appears on the surface
+C. It is freezing
+D. It is evaporating<|im_end|>
+<|im_start|>assistant

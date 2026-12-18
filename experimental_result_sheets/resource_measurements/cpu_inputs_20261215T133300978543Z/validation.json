@@ -1,0 +1,37 @@
+{
+  "run_id": "cpu_inputs_20261215T133300978543Z",
+  "verified_rows": 120,
+  "verified_trials": 360,
+  "hashes_verified": true,
+  "actual_grids_and_aggregates_verified": true,
+  "all_C_prime_matched": true,
+  "model_inference_measured": false,
+  "gpu_vram_measured": false,
+  "summary": {
+    "A": {
+      "questions": 40,
+      "median_preprocessing_s": 0.2592618825,
+      "median_processor_s": 0.137741486,
+      "visual_tokens_min": 2772,
+      "visual_tokens_max": 3168,
+      "max_cpu_rss_mib": 770.90625
+    },
+    "B": {
+      "questions": 40,
+      "median_preprocessing_s": 0.314531009,
+      "median_processor_s": 0.2623717255,
+      "visual_tokens_min": 5940,
+      "visual_tokens_max": 6336,
+      "max_cpu_rss_mib": 905.566406
+    },
+    "C_prime": {
+      "questions": 40,
+      "median_preprocessing_s": 0.2559434195,
+      "median_processor_s": 0.3270201205,
+      "visual_tokens_min": 5952,
+      "visual_tokens_max": 6324,
+      "max_cpu_rss_mib": 914.660156
+    },
+    "max_C_prime_token_mismatch": 0.041501976
+  }
+}

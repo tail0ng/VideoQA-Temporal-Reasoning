@@ -1,0 +1,6 @@
+{
+  "command": ".cache/cpu-inference-env/bin/python -m pytest -q tests/test_preprocessing.py tests/test_cpu_quantization.py",
+  "passed": 7,
+  "failed": 0,
+  "duration_s": 4.46
+}

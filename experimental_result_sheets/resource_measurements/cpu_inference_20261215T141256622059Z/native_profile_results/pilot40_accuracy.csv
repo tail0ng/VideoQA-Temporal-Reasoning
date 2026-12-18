@@ -1,0 +1,10 @@
+run_id,configuration,category,reference_samples,total,correct,incorrect,valid,invalid,missing,accuracy,status,notes
+,A,Overall,40,,,,,,,,pending,
+,A,Attribute Change,20,,,,,,,,pending,
+,A,Event Order,20,,,,,,,,pending,
+,B,Overall,40,,,,,,,,pending,
+,B,Attribute Change,20,,,,,,,,pending,
+,B,Event Order,20,,,,,,,,pending,
+,C_prime,Overall,40,,,,,,,,pending,
+,C_prime,Attribute Change,20,,,,,,,,pending,
+,C_prime,Event Order,20,,,,,,,,pending,

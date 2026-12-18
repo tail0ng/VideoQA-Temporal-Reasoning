@@ -1,0 +1,6 @@
+{
+  "reason": "Available RAM below 1024 MiB",
+  "available_bytes": 1001062400,
+  "worker_rss_bytes": 10792251392,
+  "timestamp_utc": "2026-12-15T14:10:25.735261+00:00"
+}
