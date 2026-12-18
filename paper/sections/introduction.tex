@@ -32,16 +32,16 @@ whole frames and additional crops alone cannot separate
 the contribution of spatial representation from that
 of an increased visual-token budget.
 
-To investigate this question, we plan an exploratory
-pilot study using Qwen2.5-VL-7B-Instruct
-\cite{bai2025qwen} and a 40-item multiple-choice subset
-from TempCompass \cite{liu2024tempcompass}.
-The planned subset targets 20 Attribute Change questions
-and 20 Event Order questions. We select these two
-temporal aspects to examine changes in local visual
+We conduct an exploratory pilot using
+Qwen2.5-VL-7B-Instruct \cite{bai2025qwen} and a fixed
+40-item multiple-choice subset from TempCompass
+\cite{liu2024tempcompass}. The subset contains 20 Attribute
+Change questions and 20 Event Order questions, with ten
+complete contrast pairs in each category. The fixed
+selection rule and exported question IDs are recorded in
+the repository's pilot specification and sample sheet.
+These two temporal aspects examine changes in local visual
 states and the relative order of events, respectively.
-The final item IDs and any contrast-pair structure remain
-subject to confirmation against the finalized data export.
 
 We compare three visual input configurations while
 keeping the same twelve sampling timestamps:
@@ -69,7 +69,7 @@ This study addresses three research questions:
     \item \textbf{RQ3:}
     Under comparable visual-token budgets, how do B
     and C$'$ differ in accuracy and inference latency
-    on successfully matched samples?
+    on samples for which token matching is verified?
 
 \end{itemize}
 
@@ -86,13 +86,14 @@ The contributions of this pilot study are threefold:
     visual tokens from the comparison of spatial
     representations under comparable token budgets.
 
-    \item A reproducible exploratory evaluation on
-    a fixed TempCompass subset covering two temporal
-    aspects, with reporting of accuracy, visual-token
-    usage, and inference latency.
+    \item     A fixed TempCompass subset covering two temporal
+    aspects, together with a reporting protocol that
+    separates verified accuracy, visual-token usage,
+    and inference latency.
 
 \end{itemize}
 
-Given the limited sample size and the use of a single
-model, the findings are interpreted as exploratory
-evidence within the evaluated configuration.
+Given the limited sample size, the use of a single model,
+and differences between experimental profiles, the
+findings are interpreted as exploratory evidence within
+the evaluated configuration.
