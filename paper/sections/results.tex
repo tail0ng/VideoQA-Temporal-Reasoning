@@ -22,16 +22,16 @@ C$'$ & 2,623.4 & 244.7 & \textbf{71.96} & 96.15 & \textbf{82.29} & \textbf{49.85
 \end{table*}
 
 \subsection{Full-benchmark accuracy and paired tests}
-Table~\ref{tab:full-accuracy} summarizes accuracy and resource consumption across all 1,580 TempCompass questions on the A100 BF16 profile, and Table~\ref{tab:paired-mcnemar} reports exact two-sided McNemar tests on matched items ($n=1{,}580$, 100\% token-matched).
+Table~\ref{tab:full-accuracy} summarizes accuracy and runtime cost across all 1,580 TempCompass questions on the A100 BF16 profile, and Table~\ref{tab:paired-mcnemar} reports exact two-sided McNemar tests across all matched items ($n=1{,}580$).
 
-Contrary to the hypothesis that static spatial cropping helps temporal reasoning, \textbf{B achieves the lowest overall accuracy among the three multi-frame views} (69.87\%, 1,104/1,580), trailing both \textbf{A} (71.39\%, 1,128/1,580) and \textbf{C$'$} (71.96\%, 1,137/1,580). Under matched visual tokens (RQ3), B significantly underperforms C$'$ overall by \textbf{$-2.09$\,pp} (51 B-only vs.\ 84 C$'$-only correct items; $p=0.0057$) and falls behind C$'$ on all five temporal aspects. The deficit is largest and statistically significant on \textbf{Speed} ($-5.99$\,pp, 52.05\% vs.\ 58.04\%, $p=0.0054$) and pronounced on \textbf{Attribute Change} ($-3.13$\,pp, 79.17\% vs.\ 82.29\%, $p=0.0636$).
+Contrary to the expectation that adding spatial crops helps temporal understanding, \textbf{B records the lowest accuracy among the three multi-frame views} (69.87\%, 1,104/1,580), behind both \textbf{A} (71.39\%, 1,128/1,580) and \textbf{C$'$} (71.96\%, 1,137/1,580). Under matched visual tokens (RQ3), B trails C$'$ by \textbf{$-2.09$\,pp} overall (51 B-only vs.\ 84 C$'$-only correct predictions; $p=0.0057$) and falls behind C$'$ on all five aspects. The gap is widest on \textbf{Speed} ($-5.99$\,pp, 52.05\% vs.\ 58.04\%, $p=0.0054$) and notable on \textbf{Attribute Change} ($-3.13$\,pp, 79.17\% vs.\ 82.29\%, $p=0.0636$), showing that tasks requiring fine inter-frame visual comparison suffer most when frames are fragmented into static tiles.
 
-Adding 48 static crops to the 12-frame baseline (B vs.\ A; RQ1) also significantly degrades overall accuracy by \textbf{$-1.52$\,pp} (44 vs.\ 68 discordant items; $p=0.0293$), with declines on Speed ($-3.79$\,pp, $p=0.0807$), Attribute Change ($-2.08$\,pp), Event Order ($-0.99$\,pp), and Action ($-0.89$\,pp), and no gain on Direction (0.00\,pp). Conversely, doubling visual tokens via higher whole-frame resolution (C$'$ vs.\ A) improves overall accuracy by only $+0.57$\,pp (45 vs.\ 36; $p=0.374$, not significant), driven by modest gains on Speed ($+2.21$\,pp) and Attribute Change ($+1.04$\,pp).
+Supplementing baseline A with 48 static crops (B vs.\ A; RQ1) also lowers overall accuracy by \textbf{$-1.52$\,pp} (44 vs.\ 68 discordant items; $p=0.0293$), declining on Speed ($-3.79$\,pp, $p=0.0807$), Attribute Change ($-2.08$\,pp), Event Order ($-0.99$\,pp), and Action ($-0.89$\,pp), while tying on Direction. By contrast, doubling whole-frame visual tokens via higher resolution (C$'$ vs.\ A) yields a small, non-significant overall increase of $+0.57$\,pp (45 vs.\ 36; $p=0.374$), concentrated in Speed ($+2.21$\,pp) and Attribute Change ($+1.04$\,pp). Thus, increasing visual tokens only helps when spatial continuity is preserved, and even then shows diminishing returns.
 
 \begin{table}[t]
 \centering
 \renewcommand{\arraystretch}{0.94}
-\caption{Exact two-sided McNemar paired tests on the 1,580-question GPU BF16 run (100\% matched). $n_{10}$/$n_{01}$: left-only/right-only correct.}
+\caption{Exact two-sided McNemar paired tests on the 1,580-question GPU BF16 run (all items matched within 5\% visual tokens). $n_{10}$/$n_{01}$: left-only/right-only correct.}
 \label{tab:paired-mcnemar}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
@@ -57,14 +57,14 @@ C$'$ $-$ S & Speed         &   317 &  $+6.31$ &  45 /  25 & \textbf{0.0225} \\
 \end{table}
 
 \subsection{Diagnostic baselines and contrast-pair consistency}
-The text-only (T) and single-frame (S) diagnostics reveal sharp structural differences across the five aspects (RQ2):
+The text-only (T) and single-frame (S) diagnostics clarify how strongly each aspect depends on temporal information (RQ2):
 \begin{itemize}
-  \item \textbf{Static shortcuts on Action:} Text-only T already scores 65.09\%, and a single middle frame S reaches \textbf{93.20\%}---only 3.55\,pp below 12-frame A (96.75\%).
-  \item \textbf{True multi-frame dependence on Attribute Change and Event Order:} Single-frame S collapses to 46.88\% on Attribute Change and 45.70\% on Event Order, whereas 12-frame A gains $+34.38$\,pp and $+28.81$\,pp ($p<10^{-4}$). Within Event Order, accuracy is high on sequential pairs (93.9\%--96.5\% across A/B/C$'$; $n=114$) but remains near 19.3\%--22.8\% on simultaneous-event clips ($n=57$).
-  \item \textbf{Single-frame collapse of B on Speed:} On Speed, 60-image B (52.05\%) is statistically indistinguishable from single-frame S (51.74\%; $\Delta=+0.32$\,pp, $p=1.0$), whereas token-matched C$'$ significantly beats S ($+6.31$\,pp, $p=0.0225$). On concatenated speed-change clips ($n=54$), B drops to 27.8\% versus 42.6\% (A) and 38.9\% (C$'$).
+  \item \textbf{Action is largely static-solvable:} Text-only T scores 65.09\%, and a single middle frame S already reaches \textbf{93.20\%}---only 3.55\,pp below 12-frame A (96.75\%), leaving little room for temporal or token-allocation gains.
+  \item \textbf{Attribute Change and Event Order require multi-frame evidence:} Single-frame S drops to 46.88\% on Attribute Change and 45.70\% on Event Order, whereas 12-frame A gains $+34.38$\,pp and $+28.81$\,pp ($p<10^{-4}$). Within Event Order, sequential pairs are solved reliably (93.9\%--96.5\% across A/B/C$'$; $n=114$), whereas simultaneous-event clips remain challenging for all views (19.3\%--22.8\%; $n=57$).
+  \item \textbf{Cropping erases multi-frame gains on Speed:} On Speed, 60-image B (52.05\%) performs on par with single-frame S (51.74\%; $\Delta=+0.32$\,pp, $p=1.0$) and falls to 27.8\% on concatenated speed-change clips ($n=54$), whereas unbroken high-resolution C$'$ surpasses S ($+6.31$\,pp, $p=0.0225$).
 \end{itemize}
 
-Table~\ref{tab:contrast-pairs} evaluates all 338 full-benchmark contrast pairs. On \textbf{Attribute Change} (141 original-vs.-reversed pairs), C$'$ achieves the highest pair accuracy (\textbf{65.25\%}, 92/141) and highest reversed-clip accuracy (69.5\%), whereas B drops to \textbf{60.99\%} (86/141) because its reversed-clip accuracy falls to 63.8\% (vs.\ 68.1\% for A) despite reaching 95.7\% on original clips; 50 of B's 55 failed pairs collapse to repeating the exact same answer across opposite videos. On \textbf{Event Order} (56 sequential pairs), C$'$ leads at \textbf{92.86\%} (52/56 vs.\ 51/56 for A and B), whereas T and S fall to 12.50\% and 14.29\%. On \textbf{Direction} (141 pairs), pair accuracy remains low across all views (14.89\%--16.31\%), with 99--104 failed pairs collapsing to identical answers.
+Table~\ref{tab:contrast-pairs} examines all 338 full-benchmark contrast pairs. On \textbf{Attribute Change} (141 original-vs.-reversed pairs), C$'$ attains the highest pair accuracy (\textbf{65.25\%}, 92/141) and strongest reversed-clip performance (69.5\%). In contrast, B drops to \textbf{60.99\%} (86/141) because its reversed-clip accuracy falls to 63.8\% (below A's 68.1\%) despite reaching 95.7\% on original clips; 50 of B's 55 failed pairs repeat the same option text across opposite video directions. On \textbf{Event Order} (56 sequential pairs), C$'$ reaches \textbf{92.86\%} (52/56 vs.\ 51/56 for A and B), whereas T and S stay near 12.50\%--14.29\%. On \textbf{Direction} (141 pairs), pair accuracy remains low across every view (14.89\%--16.31\%), with roughly four-fifths of failed pairs collapsing to identical answers regardless of clip reversal.
 
 \begin{table}[t]
 \centering
@@ -97,15 +97,15 @@ vs.\ ord.\ 2) & A    & 91.07 & 92.9 & 96.4 &   3 /   5 \\
 \end{table}
 
 \subsection{Visual tokens, latency, and peak memory}
-On A100 BF16 (Table~\ref{tab:full-accuracy}), adding 48 crops (B) roughly doubles mean visual tokens over A (2,664.7 vs.\ 1,340.7), adds 336 text delimiter tokens (580.7 vs.\ 244.7), increases median generation latency by \textbf{$2.33\times$} (1,298.2 vs.\ 556.6\,ms), increases p95 generation latency by \textbf{$2.50\times$} (1,449.5 vs.\ 580.2\,ms), and raises peak VRAM by 614\,MiB (17,049 vs.\ 16,434\,MiB). Crucially, at matched visual tokens (mean 2,623.4 vs.\ 2,664.7; 100\% within 5\%), \textbf{C$'$ is faster and lighter than B on every resource metric}: 135.7\,ms faster in median inference (1,162.5 vs.\ 1,298.2\,ms), 271.9\,ms faster at p95 (1,177.6 vs.\ 1,449.5\,ms), 228.1\,ms faster in median total latency (1,434.8 vs.\ 1,662.8\,ms), and 139\,MiB lower in peak VRAM (16,910 vs.\ 17,049\,MiB), largely because C$'$ avoids encoding 60 separate images and 336 crop-tag tokens.
+On A100 BF16 (Table~\ref{tab:full-accuracy}), adding 48 crops (B) roughly doubles mean visual tokens over A (2,664.7 vs.\ 1,340.7), adds 336 role-label tokens (580.7 vs.\ 244.7), increases median inference latency by \textbf{$2.33\times$} and p95 latency by \textbf{$2.50\times$}, and raises peak VRAM by 614\,MiB. Under matched visual tokens (mean 2,623.4 vs.\ 2,664.7), \textbf{C$'$ is faster and lighter than B on every efficiency metric} ($-135.7$\,ms median inference, $-271.9$\,ms p95, $-228.1$\,ms median total, $-139$\,MiB VRAM), avoiding 60-tile preprocessing and 336 extra delimiter tokens.
 
-\subsection{Reproducibility and supplementary CPU profile check}
-On the fixed 40-question paired subset, the full-benchmark GPU BF16 run reproduces our earlier standalone 40-question GPU run \textbf{120/120 (100\% bit-for-bit)} across A, B, and C$'$ (Table~\ref{tab:subset-profiles}), while adding T (40.0\%, 3/20 pairs) and S (32.5\%, 0/20 pairs). The supplementary CPU NF4 quick profile (48/240/240 letterboxed visual tokens; median batch-of-four generation 100.6\,s for A, 182.3\,s for B, and 153.5\,s for C$'$) already exhibited C$'$ outperforming B in both accuracy ($+12.5$\,pp) and speed ($-28.8$\,s/batch)---the same directional dominance of C$'$ over B now confirmed with statistical significance across all 1,580 items on GPU BF16.
+\subsection{Cross-profile comparison on the 40-item paired subset}
+Table~\ref{tab:subset-profiles} compares the GPU BF16 run with the supplementary CPU NF4 quick profile (48/240/240 letterboxed visual tokens; median four-question batch generation 100.6\,s for A, 182.3\,s for B, 153.5\,s for C$'$) on the shared 40-item paired subset. On this small subset, GPU Event Order hits a 95\% ceiling and a single Attribute Change item separates A (82.5\%) from B and C$'$ (85.0\%), while T (40.0\%, 3/20 pairs) and S (32.5\%, 0/20 pairs) confirm multi-frame dependence. Meanwhile, CPU NF4 already placed C$'$ ahead of B in accuracy ($+12.5$\,pp) and speed ($-28.8$\,s/batch)---matching the full 1,580-question GPU trend.
 
 \begin{table}[t]
 \centering
 \renewcommand{\arraystretch}{0.94}
-\caption{Cross-profile comparison on the 40-question paired subset (20 contrast pairs). GPU reproduces the standalone 40-item run 120/120 identically.}
+\caption{Cross-profile comparison on the shared 40-question paired subset (20 Attribute Change, 20 Event Order; 20 contrast pairs).}
 \label{tab:subset-profiles}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
