@@ -1,55 +1,13 @@
 \section{Experimental Setup}
-\subsection{TempCompass and contrast pairs}
-TempCompass~\cite{liu2024tempcompass} tests whether a model can
-distinguish videos with similar visual content but different temporal
-properties. Its multiple-choice release contains 1,580 questions over
-410 video variants covering action, speed, direction, attribute change,
-and event order. We chose two aspects for which reversing a sequence
-can change the answer to the same question. For Attribute Change, we
-paired each original clip with its reverse. For Event Order, we paired
-the two sequential arrangements of the same events and excluded
-simultaneous events.
+\subsection{Benchmark structure and contrast pairs}
+TempCompass~\cite{liu2024tempcompass} evaluates whether models distinguish videos sharing visual appearance while differing in temporal dynamics. Its multiple-choice release contains 1,580 questions across 410 video variants spanning Action, Attribute Change, Direction, Event Order, and Speed. Three aspects naturally induce minimal temporal contrast pairs sharing the same question and option-text multiset (ignoring case, repeated whitespace, and option order) while having different correct answer texts: reversing a clip changes answers in Attribute Change and Direction, and swapping sequential events changes answers in Event Order (excluding simultaneous-event clips). Across the full release, matching compatible question pairs yields 338 contrast pairs: 141 original-versus-reversed Attribute Change pairs (48 source groups), 141 original-versus-reversed Direction pairs (49 source groups), and 56 sequential Event Order pairs (19 source groups).
 
-Within each aspect and source group, a pair had to share the question
-and the multiset of option texts while differing in the correct answer
-text. We ignored case, repeated whitespace, and option order during
-matching and retained the original options and labels at inference.
-When several pairs qualified, we chose the lexicographically first
-pair by question indices, breaking ties by question IDs.
+For continuity with our earlier supplementary CPU run, we also evaluate the fixed 40-question balanced paired subset selected before inspecting any predictions: sorting source groups within Attribute Change and Event Order by ascending SHA-256 rank and taking the first ten complete contrast pairs per aspect (40 questions on 40 video variants).
 
-The resulting pools contained 48 eligible groups for Attribute Change
-and 19 for Event Order. We joined the rule version
-(\texttt{tempcompass-pilot40-v1}), aspect key
-(\texttt{attribute\_change} or \texttt{order}), and source group ID
-with colons. Within each aspect, we sorted groups by the SHA-256
-digest of this UTF-8 string in ascending order. We took the first
-ten groups per aspect before inspecting predictions. Both members of
-each pair entered the pilot, giving 40 questions on 40 video variants.
+\subsection{Scoring, token eligibility, and statistical testing}
+All predictions are joined to reference annotations strictly by question identifier rather than row order. The evaluator accepts a single option letter, an exact match to a unique normalized choice text, or a consistent letter-and-text pair; missing, ambiguous, out-of-range, or malformed outputs are retained and scored as incorrect rather than dropped. Across all 7,900 GPU BF16 inferences, 7,899 produced valid option letters (100\% valid in A, B, C$'$, and S; 1,579/1,580 valid in T, with one out-of-range letter caused by a missing newline in an upstream two-choice annotation, scored as wrong).
 
-\subsection{Scoring and comparison sets}
-We matched CPU predictions to references by question ID. The evaluator
-accepts a single option letter, a unique match to the normalized
-option text, or a consistent letter and text. Missing, ambiguous, or
-malformed answers count as incorrect. We report the percentage of
-questions answered correctly overall and within each aspect. We also
-count contrast pairs for which the model answered both questions
-correctly.
+Paired comparisons between two configurations restrict evaluation to questions with completed predictions in both configurations and, whenever C$'$ is involved, verified per-question visual-token matching ($\lvert T_{C'} - T_B \rvert / T_B \le 0.05$). Because 100\% of items passed token matching on both GPU (1,580/1,580; max error 1.79\%) and CPU (40/40; zero error), no question is excluded from paired tests. We quantify paired accuracy differences in percentage points ($\Delta$\,pp) and assess statistical significance using exact two-sided McNemar tests on discordant item counts ($n_{10}$ vs.\ $n_{01}$). On the 338 contrast pairs, we additionally report \emph{pair accuracy} (both opposite clips answered correctly) and \emph{same-answer collapse} (failed pairs in which the model repeats identical option text across opposite clips).
 
-For the CPU comparison, we used one set of question IDs across
-A, B, and C$'$. A preprocessing, inference, or measurement failure
-in any configuration excludes that ID from all three scores.
-We also require positive visual-token counts $T_B$ and $T_{C'}$
-for that question and
-$\lvert T_{C'}-T_B\rvert/T_B \leq 0.05$.
-We compute the match rate over all measured B--C$'$ pairs before
-exclusion. For the GPU profile, only aggregate results were available,
-so we retained the reported denominators and scores.
-
-\subsection{Timing protocol}
-On CPU, we timed frame extraction, cropping, and storage separately
-from image loading, resizing, and prompt encoding for each question.
-Generation time excludes model loading and input preparation.
-We counted each batch of four questions once, yielding ten timings
-per configuration. For the A100, we used the reported medians for
-preprocessing, inference, and total latency. We used the measured
-total because component medians need not sum to the median total.
+\subsection{Timing and memory protocol}
+On GPU, image preparation and processor encoding are timed separately from CUDA-synchronized generation; total latency adds transfer and decoding. Peak GPU memory records maximum allocated memory (including weights) after resetting counters per call. We report both median and 95th-percentile (p95) latencies. On CPU, input preparation is timed per question and generation per four-question batch (ten batches per configuration).

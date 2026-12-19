@@ -1,109 +1,125 @@
 \section{Results}
-% Source: Kết quả thực nghiệm, rows 295--316 and 442--448.
-% CPU pair counts use the pilot40-v1 pair links and rows 320--439.
-\begin{table}[!b]
+
+\begin{table*}[t]
 \centering
-\caption{Correct answers (accuracy in \%) and contrast pairs with both answers correct. Change and Order denote Attribute Change and Event Order.}
-\label{tab:pilot-accuracy}
+\footnotesize
+\caption{Main GPU BF16 (A100 40\,GB) accuracy (\%), visual/text tokens, latency (ms), and peak memory (MiB) across all 1,580 TempCompass items. Bold marks the highest accuracy in each column.}
+\label{tab:full-accuracy}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Cond. & Vis.\ tok. & Txt.\ tok. & \textbf{Overall} & Action & Attr.\ Chg. & Direction & Ev.\ Order & Speed & Inf.\ med / p95 & Tot.\ med / p95 & Peak VRAM \\
+ & (mean) & (mean) & (1,580) & (338) & (288) & (335) & (302) & (317) & (ms) & (ms) & (MiB) \\
+\midrule
+T    &     0.0 &  62.5 & 44.87 & 65.09 & 40.97 & 36.12 & 41.39 & 39.43 &   70.5 / 74.1   &   72.5 / 76.2   & 15,870 \\
+S    &   111.7 &  77.6 & 55.89 & 93.20 & 46.88 & 39.10 & 45.70 & 51.74 &  124.2 / 129.6  &  144.4 / 155.8  & 15,917 \\
+\midrule
+A    & 1,340.7 & 244.7 & 71.39 & \textbf{96.75} & 81.25 & 49.25 & \textbf{74.50} & 55.84 &  556.6 / 580.2  &  740.1 / 850.6  & 16,434 \\
+B    & 2,664.7 & 580.7 & 69.87 & 95.86 & 79.17 & 49.25 & 73.51 & 52.05 & 1,298.2 / 1,449.5 & 1,662.8 / 1,977.7 & 17,049 \\
+C$'$ & 2,623.4 & 244.7 & \textbf{71.96} & 96.15 & \textbf{82.29} & \textbf{49.85} & 74.17 & \textbf{58.04} & 1,162.5 / 1,177.6 & 1,434.8 / 1,528.8 & 16,910 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Full-benchmark accuracy and paired tests}
+Table~\ref{tab:full-accuracy} summarizes accuracy and resource consumption across all 1,580 TempCompass questions on the A100 BF16 profile, and Table~\ref{tab:paired-mcnemar} reports exact two-sided McNemar tests on matched items ($n=1{,}580$, 100\% token-matched).
+
+Contrary to the hypothesis that static spatial cropping helps temporal reasoning, \textbf{B achieves the lowest overall accuracy among the three multi-frame views} (69.87\%, 1,104/1,580), trailing both \textbf{A} (71.39\%, 1,128/1,580) and \textbf{C$'$} (71.96\%, 1,137/1,580). Under matched visual tokens (RQ3), B significantly underperforms C$'$ overall by \textbf{$-2.09$\,pp} (51 B-only vs.\ 84 C$'$-only correct items; $p=0.0057$) and falls behind C$'$ on all five temporal aspects. The deficit is largest and statistically significant on \textbf{Speed} ($-5.99$\,pp, 52.05\% vs.\ 58.04\%, $p=0.0054$) and pronounced on \textbf{Attribute Change} ($-3.13$\,pp, 79.17\% vs.\ 82.29\%, $p=0.0636$).
+
+Adding 48 static crops to the 12-frame baseline (B vs.\ A; RQ1) also significantly degrades overall accuracy by \textbf{$-1.52$\,pp} (44 vs.\ 68 discordant items; $p=0.0293$), with declines on Speed ($-3.79$\,pp, $p=0.0807$), Attribute Change ($-2.08$\,pp), Event Order ($-0.99$\,pp), and Action ($-0.89$\,pp), and no gain on Direction (0.00\,pp). Conversely, doubling visual tokens via higher whole-frame resolution (C$'$ vs.\ A) improves overall accuracy by only $+0.57$\,pp (45 vs.\ 36; $p=0.374$, not significant), driven by modest gains on Speed ($+2.21$\,pp) and Attribute Change ($+1.04$\,pp).
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.94}
+\caption{Exact two-sided McNemar paired tests on the 1,580-question GPU BF16 run (100\% matched). $n_{10}$/$n_{01}$: left-only/right-only correct.}
+\label{tab:paired-mcnemar}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Comparison & Scope & $n$ & $\Delta$\,(pp) & $n_{10}$/$n_{01}$ & $p$-value \\
+\midrule
+B $-$ C$'$ & Overall       & 1,580 & $-2.09$ & 51 / 84 & \textbf{0.0057} \\
+           & Speed         &   317 & $-5.99$ & 12 / 31 & \textbf{0.0054} \\
+           & Attr.\ Change &   288 & $-3.13$ &  5 / 14 & 0.0636 \\
+\midrule
+B $-$ A    & Overall       & 1,580 & $-1.52$ & 44 / 68 & \textbf{0.0293} \\
+           & Speed         &   317 & $-3.79$ & 14 / 26 & 0.0807 \\
+C$'$ $-$ A & Overall       & 1,580 & $+0.57$ & 45 / 36 & 0.3742 \\
+\midrule
+A $-$ T    & Overall       & 1,580 & $+26.52$ & 521 / 102 & $<0.0001$ \\
+A $-$ S    & Overall       & 1,580 & $+15.51$ & 307 /  62 & $<0.0001$ \\
+           & Action        &   338 &  $+3.55$ &  13 /   1 & \textbf{0.0018} \\
+           & Attr.\ Change &   288 & $+34.38$ & 102 /   3 & $<0.0001$ \\
+           & Event Order   &   302 & $+28.81$ & 100 /  13 & $<0.0001$ \\
+B $-$ S    & Speed         &   317 &  $+0.32$ &  35 /  34 & 1.0000 \\
+C$'$ $-$ S & Speed         &   317 &  $+6.31$ &  45 /  25 & \textbf{0.0225} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Diagnostic baselines and contrast-pair consistency}
+The text-only (T) and single-frame (S) diagnostics reveal sharp structural differences across the five aspects (RQ2):
+\begin{itemize}
+  \item \textbf{Static shortcuts on Action:} Text-only T already scores 65.09\%, and a single middle frame S reaches \textbf{93.20\%}---only 3.55\,pp below 12-frame A (96.75\%).
+  \item \textbf{True multi-frame dependence on Attribute Change and Event Order:} Single-frame S collapses to 46.88\% on Attribute Change and 45.70\% on Event Order, whereas 12-frame A gains $+34.38$\,pp and $+28.81$\,pp ($p<10^{-4}$). Within Event Order, accuracy is high on sequential pairs (93.9\%--96.5\% across A/B/C$'$; $n=114$) but remains near 19.3\%--22.8\% on simultaneous-event clips ($n=57$).
+  \item \textbf{Single-frame collapse of B on Speed:} On Speed, 60-image B (52.05\%) is statistically indistinguishable from single-frame S (51.74\%; $\Delta=+0.32$\,pp, $p=1.0$), whereas token-matched C$'$ significantly beats S ($+6.31$\,pp, $p=0.0225$). On concatenated speed-change clips ($n=54$), B drops to 27.8\% versus 42.6\% (A) and 38.9\% (C$'$).
+\end{itemize}
+
+Table~\ref{tab:contrast-pairs} evaluates all 338 full-benchmark contrast pairs. On \textbf{Attribute Change} (141 original-vs.-reversed pairs), C$'$ achieves the highest pair accuracy (\textbf{65.25\%}, 92/141) and highest reversed-clip accuracy (69.5\%), whereas B drops to \textbf{60.99\%} (86/141) because its reversed-clip accuracy falls to 63.8\% (vs.\ 68.1\% for A) despite reaching 95.7\% on original clips; 50 of B's 55 failed pairs collapse to repeating the exact same answer across opposite videos. On \textbf{Event Order} (56 sequential pairs), C$'$ leads at \textbf{92.86\%} (52/56 vs.\ 51/56 for A and B), whereas T and S fall to 12.50\% and 14.29\%. On \textbf{Direction} (141 pairs), pair accuracy remains low across all views (14.89\%--16.31\%), with 99--104 failed pairs collapsing to identical answers.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.94}
+\caption{Contrast-pair both-correct rate (\%) across all 338 TempCompass pairs, with variant accuracy and same-answer collapse among failed pairs.}
+\label{tab:contrast-pairs}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Aspect (pairs) & Cond. & Both (\%) & Left (\%) & Right (\%) & Collapse \\
+\midrule
+Attr.\ Chg.   & T    &  2.13 & 54.6 & 26.2 & 132 / 138 \\
+(141: orig.\  & S    &  7.09 & 71.6 & 21.3 & 114 / 131 \\
+vs.\ rev.)    & A    & 63.83 & 94.3 & 68.1 &  45 /  51 \\
+              & B    & 60.99 & 95.7 & 63.8 &  50 /  55 \\
+              & C$'$ & \textbf{65.25} & 95.0 & \textbf{69.5} &  47 /  49 \\
+\midrule
+Direction     & T    &  0.00 & 56.0 & 17.7 & 141 / 141 \\
+(141: orig.\  & S    &  2.84 & 51.1 & 24.8 & 121 / 137 \\
+vs.\ rev.)    & A    & \textbf{16.31} & 59.6 & 38.3 & 100 / 118 \\
+              & B    & \textbf{16.31} & 60.3 & 36.9 & 104 / 118 \\
+              & C$'$ & 14.89 & 55.3 & \textbf{41.1} &  99 / 120 \\
+\midrule
+Ev.\ Order    & T    & 12.50 & 44.6 & 41.1 &  37 /  49 \\
+(56: ord.\ 1  & S    & 14.29 & 41.1 & 42.9 &  29 /  48 \\
+vs.\ ord.\ 2) & A    & 91.07 & 92.9 & 96.4 &   3 /   5 \\
+              & B    & 91.07 & 92.9 & 96.4 &   2 /   5 \\
+              & C$'$ & \textbf{92.86} & 94.6 & \textbf{98.2} &   2 /   4 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Visual tokens, latency, and peak memory}
+On A100 BF16 (Table~\ref{tab:full-accuracy}), adding 48 crops (B) roughly doubles mean visual tokens over A (2,664.7 vs.\ 1,340.7), adds 336 text delimiter tokens (580.7 vs.\ 244.7), increases median generation latency by \textbf{$2.33\times$} (1,298.2 vs.\ 556.6\,ms), increases p95 generation latency by \textbf{$2.50\times$} (1,449.5 vs.\ 580.2\,ms), and raises peak VRAM by 614\,MiB (17,049 vs.\ 16,434\,MiB). Crucially, at matched visual tokens (mean 2,623.4 vs.\ 2,664.7; 100\% within 5\%), \textbf{C$'$ is faster and lighter than B on every resource metric}: 135.7\,ms faster in median inference (1,162.5 vs.\ 1,298.2\,ms), 271.9\,ms faster at p95 (1,177.6 vs.\ 1,449.5\,ms), 228.1\,ms faster in median total latency (1,434.8 vs.\ 1,662.8\,ms), and 139\,MiB lower in peak VRAM (16,910 vs.\ 17,049\,MiB), largely because C$'$ avoids encoding 60 separate images and 336 crop-tag tokens.
+
+\subsection{Reproducibility and supplementary CPU profile check}
+On the fixed 40-question paired subset, the full-benchmark GPU BF16 run reproduces our earlier standalone 40-question GPU run \textbf{120/120 (100\% bit-for-bit)} across A, B, and C$'$ (Table~\ref{tab:subset-profiles}), while adding T (40.0\%, 3/20 pairs) and S (32.5\%, 0/20 pairs). The supplementary CPU NF4 quick profile (48/240/240 letterboxed visual tokens; median batch-of-four generation 100.6\,s for A, 182.3\,s for B, and 153.5\,s for C$'$) already exhibited C$'$ outperforming B in both accuracy ($+12.5$\,pp) and speed ($-28.8$\,s/batch)---the same directional dominance of C$'$ over B now confirmed with statistical significance across all 1,580 items on GPU BF16.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{0.94}
+\caption{Cross-profile comparison on the 40-question paired subset (20 contrast pairs). GPU reproduces the standalone 40-item run 120/120 identically.}
+\label{tab:subset-profiles}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
 Profile & View & All (40) & Change (20) & Order (20) & Pairs (20) \\
 \midrule
-GPU & A    & 33 (82.5) & 14 (70) & 19 (95)  & 14 \\
-    & B    & 34 (85.0) & 15 (75) & 19 (95)  & 14 \\
-    & C$'$ & 34 (85.0) & 15 (75) & 19 (95)  & 14 \\
+GPU BF16 & T    & 16 (40.0) &  8 (40) &  8 (40) &  3 \\
+(A100)   & S    & 13 (32.5) &  7 (35) &  6 (30) &  0 \\
+         & A    & 33 (82.5) & 14 (70) & 19 (95) & 14 \\
+         & B    & 34 (85.0) & 15 (75) & 19 (95) & 14 \\
+         & C$'$ & 34 (85.0) & 15 (75) & 19 (95) & 14 \\
 \midrule
-CPU & A    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
-    & B    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
-    & C$'$ & 36 (90.0) & 16 (80) & 20 (100) & 16 \\
+CPU NF4  & A    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
+(8 thr.) & B    & 31 (77.5) & 11 (55) & 20 (100) & 13 \\
+         & C$'$ & 36 (90.0) & 16 (80) & 20 (100) & 16 \\
 \bottomrule
 \end{tabular*}
 \end{table}
-
-\subsection{Accuracy by temporal aspect}
-On the A100, B answered one more Attribute Change question correctly
-than A (Table~\ref{tab:pilot-accuracy}). This raised accuracy by
-5 percentage points on that aspect and 2.5 points overall.
-B and C$'$ tied on both aspects. Each configuration answered both
-questions correctly in 5 of 10 Attribute Change pairs and 9 of 10
-Event Order pairs. The summary does not identify the pairs.
-
-On CPU, all 120 predictions were valid and all 40 questions had
-complete measurements. Moving from A to B corrected two errors and
-introduced two, leaving accuracy unchanged. Moving from B to C$'$
-corrected five errors and introduced none. Overall, C$'$ exceeded B
-by 12.5 percentage points.
-
-% GPU: rows 308--310, all questions. Use the reported median total,
-% since the median of a sum need not equal the sum of the medians.
-% CPU: rows 50--169, one observation per question for input preparation
-% and one per distinct batch_id for generation.
-\begin{table}[t]
-\centering
-\caption{Median token counts, latency, and peak memory. CPU generation covers four questions per batch.}
-\label{tab:pilot-cost}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Measure & A & B & C$'$ \\
-\midrule
-\multicolumn{4}{@{}l}{\textit{GPU \enspace A100 40\,GB, BF16}} \\
-Visual tokens per question & 1,344 & 2,688 & 2,640 \\
-Text tokens per question   & 252 & 588 & 252 \\
-Preprocessing (ms) & 175.83 & 344.60 & 233.11 \\
-Inference (ms) & 557.55 & 1,298.18 & 1,163.26 \\
-Total latency (ms) & 739.67 & 1,655.03 & 1,407.41 \\
-Peak VRAM (MiB) & 16,412 & 17,027 & 16,891 \\
-\midrule
-\multicolumn{4}{@{}l}{\textit{CPU \enspace NF4 quick, eight threads}} \\
-Visual tokens per question & 48 & 240 & 240 \\
-Preprocessing (ms/question) & 264.30 & 322.68 & 253.75 \\
-Input processing (ms/question) & 52.93 & 119.69 & 62.69 \\
-Generation (s/batch) & 100.59 & 182.27 & 153.48 \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\subsection{Visual tokens and latency}
-On the A100, adding crops doubled the median visual-token count
-and raised median inference latency to 2.33 times that of A
-(Table~\ref{tab:pilot-cost}). B used 48 more visual tokens than
-C$'$ at the median, a gap of 1.79\% relative to B. Median inference
-took 134.92\,ms longer for B. These are differences between
-aggregate medians. The GPU summary does not establish which
-questions met the 5\% threshold.
-
-\begin{figure}[t]
-\centering
-\footnotesize
-% A common linear scale in seconds. Endpoints are observed extrema.
-\setlength{\unitlength}{1.65pt}
-\newcommand{\batchrange}[5]{%
-  \put(84,#1){\makebox(0,0)[r]{#2}}%
-  \put(#3,#1){\color[HTML]{30756E}\rule[-0.7pt]{\dimexpr #5\unitlength-#3\unitlength\relax}{1.4pt}}%
-  \put(#3,#1){\rule[-2.5pt]{0.5pt}{5pt}}%
-  \put(#5,#1){\rule[-2.5pt]{0.5pt}{5pt}}%
-  \put(#4,#1){\circle*{3.5}}%
-  \put(199,#1){\makebox(0,0)[l]{#4}}}
-\begin{picture}(145,43)(70,-8)
-  \linethickness{0.35pt}
-  \textcolor[gray]{0.83}{\multiput(90,0)(20,0){6}{\line(0,1){31}}}
-  \put(90,0){\line(1,0){100}}
-  \newcommand{\ticklabel}[1]{\put(#1,-5){\makebox(0,0){#1}}}
-  \ticklabel{90}\ticklabel{110}\ticklabel{130}
-  \ticklabel{150}\ticklabel{170}\ticklabel{190}
-  \batchrange{26}{A}{93.45}{100.59}{107.42}
-  \batchrange{16}{B}{172.55}{182.27}{189.62}
-  \batchrange{6}{C$'$}{145.09}{153.48}{159.23}
-  \put(199,33){\makebox(0,0)[l]{Median}}
-\end{picture}
-\caption{CPU generation latency in seconds per batch of four questions.
-Dots mark medians and lines span the fastest to slowest of ten batches
-per configuration.}
-\label{fig:batch-latency}
-\end{figure}
-
-On CPU, B and C$'$ each used exactly 240 visual tokens on every
-question. All 40 comparisons passed the token check, with zero
-relative error. At this budget, the median batch took 28.80\,s
-longer under B than under C$'$. Even the fastest B batch took
-longer than the slowest C$'$ batch (Fig.~\ref{fig:batch-latency}).
