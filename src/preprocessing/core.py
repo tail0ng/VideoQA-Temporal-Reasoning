@@ -131,23 +131,12 @@ def process_video(
     samples: list[dict[str, Any]] = []
     entries_a: list[dict[str, Any]] = []
     entries_b: list[dict[str, Any]] = []
+    last_decoded_index: int | None = None
     try:
         if not capture.isOpened():
             raise VideoProcessingError(f"Cannot open video for decoding: {info.path}")
 
-        for sample_index, target_seconds in enumerate(timestamps):
-            capture.set(cv2.CAP_PROP_POS_MSEC, target_seconds * 1000.0)
-            ok, frame = capture.read()
-            if not ok or frame is None:
-                nearest_index = round(target_seconds * info.fps_nominal)
-                nearest_index = max(0, min(info.frame_count - 1, nearest_index))
-                capture.set(cv2.CAP_PROP_POS_FRAMES, nearest_index)
-                ok, frame = capture.read()
-            if not ok or frame is None:
-                raise VideoProcessingError(
-                    f"Decode failed for sample {sample_index} at {target_seconds:.3f}s"
-                )
-
+        def _read_metadata() -> tuple[float | None, int | None]:
             reported_ms = float(capture.get(cv2.CAP_PROP_POS_MSEC))
             reported_seconds = (
                 round(reported_ms / 1000.0, 6)
@@ -160,6 +149,42 @@ def process_video(
                 if math.isfinite(next_frame_position) and next_frame_position >= 1
                 else None
             )
+            return reported_seconds, decoded_index
+
+        for sample_index, target_seconds in enumerate(timestamps):
+            capture.set(cv2.CAP_PROP_POS_MSEC, target_seconds * 1000.0)
+            ok, frame = capture.read()
+            reported_seconds, decoded_index = _read_metadata() if (ok and frame is not None) else (None, None)
+            duplicate_or_backward = (
+                decoded_index is not None
+                and last_decoded_index is not None
+                and decoded_index <= last_decoded_index
+            )
+            if not ok or frame is None or duplicate_or_backward:
+                nearest_index = round(target_seconds * info.fps_nominal)
+                min_index = 0 if last_decoded_index is None else last_decoded_index + 1
+                max_index = max(min_index, info.frame_count - (count - sample_index))
+                nearest_index = max(min_index, min(max_index, nearest_index))
+                capture.set(cv2.CAP_PROP_POS_FRAMES, nearest_index)
+                ok, frame = capture.read()
+                if ok and frame is not None:
+                    reported_seconds, decoded_index = _read_metadata()
+                    while (
+                        decoded_index is not None
+                        and last_decoded_index is not None
+                        and decoded_index <= last_decoded_index
+                    ):
+                        ok_next, frame_next = capture.read()
+                        if not ok_next or frame_next is None:
+                            break
+                        frame = frame_next
+                        reported_seconds, decoded_index = _read_metadata()
+            if not ok or frame is None:
+                raise VideoProcessingError(
+                    f"Decode failed for sample {sample_index} at {target_seconds:.3f}s"
+                )
+            if decoded_index is not None:
+                last_decoded_index = decoded_index
 
             frame_path = root / "frames" / f"frame_{sample_index:02d}.png"
             _write_png(frame_path, frame)
@@ -212,7 +237,9 @@ def process_video(
         raise AssertionError("Incorrect manifest length")
 
     manifest_path = root / "manifest.json"
-    manifest_path.write_text(
+    temporary = manifest_path.with_suffix(".tmp")
+    temporary.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    temporary.replace(manifest_path)
     return manifest
