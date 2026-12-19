@@ -248,7 +248,6 @@ secrets.json
 # Generated experiment outputs
 /results/*
 !/results/.gitkeep
-/outputs/
 
 # LaTeX build artifacts (keep paper/main.pdf preview)
 paper/*.aux

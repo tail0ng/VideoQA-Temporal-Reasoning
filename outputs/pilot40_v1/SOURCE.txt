@@ -1,0 +1,9 @@
+TempCompass by Yuanxin Liu et al. (2024)
+https://github.com/llyx97/TempCompass/tree/e1b463166400633e6061962d890a9ae85db29f70
+https://huggingface.co/datasets/lmms-eval/TempCompass/tree/c8a67d88a3bc6fd4b2f9ae2f9e112668fbe05722
+CC BY-NC 4.0. See LICENSE.
+
+Subset selected with tempcompass-pilot40-v1 using src/data/select_tempcompass.py
+from https://github.com/tail0ng/VideoQA-Temporal-Reasoning/tree/4464c2a7fb528f03ae22152647c4775ea853d603
+40 unchanged videos. Questions were converted to the inference schema of 40eea39.
+Original IDs and option order are preserved. Answer keys are omitted.

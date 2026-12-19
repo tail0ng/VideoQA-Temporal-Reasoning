@@ -243,5 +243,7 @@ Run all repository tests with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Keep input videos in ignored `data/` and generated results in ignored `outputs/`;
-do not commit videos or generated images.
+Keep input videos in ignored `data/`. Verified research outputs belong under
+`outputs/` and are tracked by Git; see [the output guide](outputs/README.md)
+for the source, structure, and contribution workflow. Do not commit source
+videos or generated images unless they are explicitly reviewed and approved.
