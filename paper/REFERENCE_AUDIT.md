@@ -17,10 +17,11 @@
 - arXiv metadata confirms `bai2025qwen`, `chen2024internvl`,
   `zhou2024survey`, and `ayyubi2025enter`.
 - `and others` no longer appears in the active `references.bib`.
-- `dong2026leadqa`, `tang2026survey`, and several verified supplementary
-  entries were omitted from the active bibliography to keep the 6-page
-  manuscript within its working page limit. Their metadata remains recorded
-  here for a future camera-ready expansion.
+- The active bibliography now contains verified entries for VideoQA surveys,
+  temporal grounding, spatial tiling, dynamic resolution, TempCompass,
+  TempCore, and explainable/event-graph reasoning.
+- The active bibliography intentionally excludes entries not cited by the
+  current manuscript.
 
 ## Items needing human verification before external submission
 

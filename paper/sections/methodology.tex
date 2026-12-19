@@ -1,6 +1,6 @@
 \section{Methodology}
 \input{sections/pipeline}
-Figure~\ref{fig:pilot-pipeline} summarizes the primary visual configurations and token-matched evaluation protocol.
+Figure~\ref{fig:pipeline} summarizes the primary visual configurations and token-matched evaluation protocol.
 
 \subsection{Dataset and evaluation scope}
 We evaluate on the complete multiple-choice release of TempCompass~\cite{liu2024tempcompass}: 1,580 questions across 410 video variants spanning five temporal aspects---Action (338), Direction (335), Speed (317), Event Order (302), and Attribute Change (288). Alongside per-question accuracy across all 1,580 items, we evaluate all 338 compatible contrast pairs formed by opposite video variants sharing identical questions and option sets with different reference answers, and we examine a fixed, deterministically chosen 40-question paired subset (ten contrast pairs each from Attribute Change and Event Order) shared with a supplementary quantized CPU profile.
@@ -32,16 +32,16 @@ C$'$ & 12 high-res ($560{\times}308$ / $392{\times}420$) & 12 & 2,640 / 2,520\\
 \end{table}
 Table~\ref{tab:conditions} details all five configurations. A uses twelve whole frames; B adds four $2\times2$ crops per timestamp; C$'$ replaces B's crops with higher-resolution whole frames matched to B's measured visual tokens. Under the same prompt template, T supplies zero frames (language prior) and S supplies only the sixth frame ($5.5T/12$) at A's resolution (static single-frame shortcut).
 
-\begin{figure}[t]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/input_configurations.png}
+  \includegraphics[width=0.85\textwidth]{figures/input_configurations_revised.png}
   \caption{Comparison of the three primary visual representations for landscape videos. Configuration B adds four spatial crops per frame, whereas C$'$ increases whole-frame resolution under a comparable visual-token budget.}
   \label{fig:input-configurations}
-\end{figure}
+\end{figure*}
 
 Figure~\ref{fig:input-configurations} illustrates the three primary views and their landscape-image sizes.
 
-Qwen2.5-VL pairs a 14-pixel patch size with $2\times2$ spatial merging (one merged token per $28\times28$ pixels). Each image is resized once with bicubic interpolation to the largest aspect-preserving 28-pixel grid within its cap (112 tokens/whole frame; 28/crop), without padding, with processor auto-resizing, extra special tokens, and truncation disabled. All 410 videos fall into two aspect families: 1,361 landscape items map to $392\times224$ whole frames (1,344 tokens in A) and $196\times112$ crops (2,688 in B), while 219 portrait/square items map to $280\times308$ whole frames (1,320 in A) and $140\times140$ crops (2,520 in B). Because each crop equals one quadrant of A, B keeps A's per-quadrant pixel density while duplicating regions across four tiles.
+Qwen2.5-VL~\cite{bai2025qwen} pairs a 14-pixel patch size with $2\times2$ spatial merging (one merged token per $28\times28$ pixels). Each image is resized once with bicubic interpolation to the largest aspect-preserving 28-pixel grid within its cap (112 tokens/whole frame; 28/crop), without padding, with processor auto-resizing, extra special tokens, and truncation disabled. All 410 videos fall into two aspect families: 1,361 landscape items map to $392\times224$ whole frames (1,344 tokens in A) and $196\times112$ crops (2,688 in B), while 219 portrait/square items map to $280\times308$ whole frames (1,320 in A) and $140\times140$ crops (2,520 in B). Because each crop equals one quadrant of A, B keeps A's per-quadrant pixel density while duplicating regions across four tiles.
 
 For C$'$, we enumerate all reachable 28-pixel whole-frame grids strictly larger than A within source pixels (no upscaling) and minimize $\lvert 12xy - T_B \rvert$ (ties broken by aspect error). C$'$ selects $560\times308$ (2,640 tokens; 1.79\% gap) for all 1,361 landscape items and $392\times420$ (2,520 tokens; exact token parity) for all 219 portrait/square items, so \textbf{every benchmark item satisfies the 5\% tolerance without upscaling}, confirmed directly from post-processor grids and image-token placeholders.
 

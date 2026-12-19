@@ -31,7 +31,8 @@ join, summary, paired tests, and contrast-pair summaries agree.
      bibliography.
 
 5. **Page-limit and figure layout**
-   - The manuscript was trimmed to 6 pages, including references.
+   - The manuscript was compiled to 7 pages after removing layout hacks and
+     restoring verified citations.
    - The four prepared PNG figures are cited, labeled, and visually checked.
 
 ## Minor issues found and handled

@@ -32,7 +32,7 @@ WBS,Task,Owner,Previous Progress,Verified Progress,Evidence,Remaining Work,Human
 8.1,Reproducibility documentation,Khoa,0%,100%,docs/reproducibility.md; README.md; configs,No remaining repository work,No
 8.2,Experimental result audit,Kiệt,0%,100%,scripts/verify_paper_results.py; EXPERIMENT_AUDIT.md,No remaining repository work,No
 8.3,Paper integration,Tài/Thành,75%,100%,paper/main.tex; paper/sections,No remaining repository work,No
-8.4,LaTeX formatting,Thành,55%,100%,latexmk compile; 6-page PDF; visual review,No remaining repository work,Recheck final author kit
+8.4,LaTeX formatting,Thành,55%,100%,latexmk compile; 7-page PDF; visual review,No remaining repository work,Recheck final author kit
 8.5,Scientific review,Tài,70%,100%,paper/FINAL_REVIEW.md,No remaining repository work,Human submission decision
 8.6,PDF and layout review,Thành,45%,100%,paper/main.pdf; rendered page review,No remaining repository work,No
 8.7,Final WBS status,Thành,0%,100%,paper/WBS_STATUS.csv,No remaining repository work,No

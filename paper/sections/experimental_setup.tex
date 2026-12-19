@@ -2,12 +2,12 @@
 \subsection{Benchmark structure and contrast pairs}
 TempCompass~\cite{liu2024tempcompass} evaluates whether models distinguish videos sharing visual appearance while differing in temporal dynamics. Its multiple-choice release contains 1,580 questions across 410 video variants spanning Action, Attribute Change, Direction, Event Order, and Speed. Three aspects naturally induce minimal temporal contrast pairs sharing the same question and option-text multiset (ignoring case, repeated whitespace, and option order) while having different correct answer texts: reversing a clip changes answers in Attribute Change and Direction, and swapping sequential events changes answers in Event Order (excluding simultaneous-event clips). Across the full release, matching compatible question pairs yields 338 contrast pairs: 141 original-versus-reversed Attribute Change pairs (48 source groups), 141 original-versus-reversed Direction pairs (49 source groups), and 56 sequential Event Order pairs (19 source groups).
 
-\begin{figure}[t]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/contrast_pair.png}
+  \includegraphics[width=0.78\textwidth]{figures/contrast_pair_revised.png}
   \caption{Illustration of contrast-pair evaluation using an Attribute Change example. A pair is counted as correct only when the model correctly answers both temporal variants.}
   \label{fig:contrast-pair}
-\end{figure}
+\end{figure*}
 
 Figure~\ref{fig:contrast-pair} illustrates the original/reversed pair structure using the verified 1091143117 example.
 
