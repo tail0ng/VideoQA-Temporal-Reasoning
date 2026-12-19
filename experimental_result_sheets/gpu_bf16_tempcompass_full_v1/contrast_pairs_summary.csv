@@ -1,0 +1,16 @@
+﻿dimension,variants,config,source_groups,total_pairs,both_correct,pair_accuracy,left_correct,left_accuracy,right_correct,right_accuracy,failed_pairs,same_answer_collapse
+attribute_change,original_vs_reverse,T,48,141,3,0.021277,77,0.546099,37,0.262411,138,132
+attribute_change,original_vs_reverse,S,48,141,10,0.070922,101,0.716312,30,0.212766,131,114
+attribute_change,original_vs_reverse,A,48,141,90,0.638298,133,0.943262,96,0.680851,51,45
+attribute_change,original_vs_reverse,B,48,141,86,0.609929,135,0.957447,90,0.638298,55,50
+attribute_change,original_vs_reverse,C_prime,48,141,92,0.652482,134,0.950355,98,0.695035,49,47
+direction,original_vs_reverse,T,49,141,0,0.0,79,0.560284,25,0.177305,141,141
+direction,original_vs_reverse,S,49,141,4,0.028369,72,0.510638,35,0.248227,137,121
+direction,original_vs_reverse,A,49,141,23,0.163121,84,0.595745,54,0.382979,118,100
+direction,original_vs_reverse,B,49,141,23,0.163121,85,0.602837,52,0.368794,118,104
+direction,original_vs_reverse,C_prime,49,141,21,0.148936,78,0.553191,58,0.411348,120,99
+event_order,order_1_vs_order_2,T,19,56,7,0.125,25,0.446429,23,0.410714,49,37
+event_order,order_1_vs_order_2,S,19,56,8,0.142857,23,0.410714,24,0.428571,48,29
+event_order,order_1_vs_order_2,A,19,56,51,0.910714,52,0.928571,54,0.964286,5,3
+event_order,order_1_vs_order_2,B,19,56,51,0.910714,52,0.928571,54,0.964286,5,2
+event_order,order_1_vs_order_2,C_prime,19,56,52,0.928571,53,0.946429,55,0.982143,4,2

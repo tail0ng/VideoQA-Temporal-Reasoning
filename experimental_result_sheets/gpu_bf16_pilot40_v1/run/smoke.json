@@ -1,0 +1,38 @@
+{
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.52.4",
+  "python": "3.13.18",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gpu_vram_mib": 40441.375,
+  "driver": "580.82.07",
+  "precision": "torch.bfloat16",
+  "attention": "sdpa",
+  "requested_precision": "bf16",
+  "load_seconds": 48.764312142999984,
+  "loaded_vram_mib": 15816.08740234375,
+  "question": "What is the main subject in this image? Answer briefly.",
+  "video_id": "1055981522",
+  "warmup_status": "ok",
+  "result": {
+    "status": "ok",
+    "error": null,
+    "prediction": "The main subject in the image appears to",
+    "raw_output": "The main subject in the image appears to",
+    "image_count": 1,
+    "visual_tokens": 112,
+    "text_tokens": 48,
+    "input_sizes": [
+      "392x224"
+    ],
+    "target_tokens": null,
+    "token_gap_pct": null,
+    "token_match": null,
+    "preprocess_ms": 16.62858800000322,
+    "inference_ms": 338.7269050000441,
+    "total_ms": 356.76353600001676,
+    "peak_vram_mib": 15882.55322265625
+  }
+}

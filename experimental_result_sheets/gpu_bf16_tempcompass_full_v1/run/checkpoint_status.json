@@ -1,0 +1,35 @@
+{
+  "run_id": "full_bf16_tempcompass_full_v1",
+  "phase": "full",
+  "configs": [
+    "A",
+    "B",
+    "C_prime",
+    "T",
+    "S"
+  ],
+  "updated_utc": "2026-12-19T01:24:12.341151+00:00",
+  "recorded_rows": 7900,
+  "finished_rows": 7900,
+  "total_target_rows": 7900,
+  "percent_complete": 100.0,
+  "complete": true,
+  "status_by_config": {
+    "A": {
+      "ok": 1580
+    },
+    "B": {
+      "ok": 1580
+    },
+    "C_prime": {
+      "ok": 1580
+    },
+    "T": {
+      "invalid_answer": 1,
+      "ok": 1579
+    },
+    "S": {
+      "ok": 1580
+    }
+  }
+}

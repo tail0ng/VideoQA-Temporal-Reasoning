@@ -1,0 +1,175 @@
+﻿question_id,video_id,category,pair_id,variant,question,ground_truth,A,A_correct,B,B_correct,C_prime,C_prime_correct
+1055981522:attribute_change:0,1055981522,attribute_change,tempcompass-pilot40-v1:attribute_change:1055981522,original,"What is happening to the 3d shapes?
+A. disappearing
+B. turning into triangles
+C. turning into spheres
+D. turning into cubes",C. turning into spheres,C,True,C,True,C,True
+1055981522_reverse:attribute_change:0,1055981522_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1055981522,reverse,"What is happening to the 3d shapes?
+A. disappearing
+B. turning into triangles
+C. turning into spheres
+D. turning into cubes",D. turning into cubes,D,True,D,True,D,True
+1077575504:attribute_change:0,1077575504,attribute_change,tempcompass-pilot40-v1:attribute_change:1077575504,original,"What is happening to the pile of salt?
+A. scattering
+B. growing
+C. melting
+D. disappearing",B. growing,B,True,B,True,B,True
+1077575504_reverse:attribute_change:0,1077575504_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1077575504,reverse,"What is happening to the pile of salt?
+A. scattering
+B. growing
+C. melting
+D. disappearing",D. disappearing,B,False,B,False,B,False
+1025623079:attribute_change:0,1025623079,attribute_change,tempcompass-pilot40-v1:attribute_change:1025623079,original,"What is happening to the skyscraper?
+A. lighting up
+B. growing taller
+C. in construction
+D. collapsing",D. collapsing,D,True,D,True,D,True
+1025623079_reverse:attribute_change:0,1025623079_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1025623079,reverse,"What is happening to the skyscraper?
+A. lighting up
+B. growing taller
+C. in construction
+D. collapsing",B. growing taller,D,False,D,False,D,False
+1086105089:attribute_change:0,1086105089,attribute_change,tempcompass-pilot40-v1:attribute_change:1086105089,original,"What is happening to the building?
+A. being constructed
+B. demolishing
+C. grwoing wider",A. being constructed,A,True,A,True,A,True
+1086105089_reverse:attribute_change:0,1086105089_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1086105089,reverse,"What is happening to the building?
+A. being constructed
+B. grwoing wider
+C. demolishing",C. demolishing,A,False,A,False,A,False
+1060403198:attribute_change:0,1060403198,attribute_change,tempcompass-pilot40-v1:attribute_change:1060403198,original,"What is happening to the tree?
+A. increasing height
+B. decreasing height
+C. shedding leaves
+D. changing color",A. increasing height,A,True,A,True,A,True
+1060403198_reverse:attribute_change:0,1060403198_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1060403198,reverse,"What is happening to the tree?
+A. increasing height
+B. decreasing height
+C. shedding leaves
+D. changing color",B. decreasing height,B,True,B,True,B,True
+1091143117:attribute_change:0,1091143117,attribute_change,tempcompass-pilot40-v1:attribute_change:1091143117,original,"What is happening to the eye?
+A. from closed to open
+B. turning red
+C. becoming blurry
+D. from open to closed",A. from closed to open,A,True,A,True,A,True
+1091143117_reverse:attribute_change:0,1091143117_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1091143117,reverse,"What is happening to the eye?
+A. from closed to open
+B. turning red
+C. becoming blurry
+D. from open to closed",D. from open to closed,D,True,D,True,D,True
+1099116143:attribute_change:0,1099116143,attribute_change,tempcompass-pilot40-v1:attribute_change:1099116143,original,"What is happening to the pink liquid?
+A. White foam disappears from the surface
+B. White foam appears on the surface
+C. It is freezing
+D. It is evaporating",B. White foam appears on the surface,A,False,B,True,B,True
+1099116143_reverse:attribute_change:0,1099116143_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1099116143,reverse,"What is happening to the pink liquid?
+A. White foam disappears from the surface
+B. White foam appears on the surface
+C. It is freezing
+D. It is evaporating",A. White foam disappears from the surface,B,False,B,False,B,False
+1099984801:attribute_change:0,1099984801,attribute_change,tempcompass-pilot40-v1:attribute_change:1099984801,original,"What is happening to the entire video?
+A. staying the same
+B. getting darker
+C. getting brighter",B. getting darker,B,True,B,True,B,True
+1099984801_reverse:attribute_change:0,1099984801_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1099984801,reverse,"What is happening to the entire video?
+A. staying the same
+B. getting darker
+C. getting brighter",C. getting brighter,C,True,C,True,C,True
+1059815936:attribute_change:0,1059815936,attribute_change,tempcompass-pilot40-v1:attribute_change:1059815936,original,"What is happening to the paper?
+A. changing from a wrinkled paper ball into a flattened sheet
+B. changing from a flattened sheet into scraps of paper
+C. changing from a flattened sheet into a wrinkled paper ball",A. changing from a wrinkled paper ball into a flattened sheet,A,True,A,True,A,True
+1059815936_reverse:attribute_change:0,1059815936_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1059815936,reverse,"What is happening to the paper?
+A. changing from a wrinkled paper ball into a flattened sheet
+B. changing from a flattened sheet into scraps of paper
+C. changing from a flattened sheet into a wrinkled paper ball",C. changing from a flattened sheet into a wrinkled paper ball,C,True,C,True,C,True
+1098153561:attribute_change:0,1098153561,attribute_change,tempcompass-pilot40-v1:attribute_change:1098153561,original,"What is happening to the leaves?
+A. changing shape
+B. falling off
+C. changing color from green to red
+D. changing color from red to green",C. changing color from green to red,C,True,C,True,C,True
+1098153561_reverse:attribute_change:0,1098153561_reverse,attribute_change,tempcompass-pilot40-v1:attribute_change:1098153561,reverse,"What is happening to the leaves?
+A. changing shape
+B. falling off
+C. changing color from green to red
+D. changing color from red to green",D. changing color from red to green,C,False,C,False,C,False
+1053758117_1055413730_1:order:0,1053758117_1055413730_1,event_order,tempcompass-pilot40-v1:order:1053758117_1055413730,order_1,"What is the order of events in the video?
+A. The earth is spinning and then the digital brain is spinning.
+B. Both events occur at the same time
+C. The digital brain is spinning and then the earth is spinning.",C. The digital brain is spinning and then the earth is spinning.,C,True,C,True,C,True
+1053758117_1055413730_2:order:0,1053758117_1055413730_2,event_order,tempcompass-pilot40-v1:order:1053758117_1055413730,order_2,"What is the order of events in the video?
+A. Both events occur at the same time
+B. The digital brain is spinning and then the earth is spinning.
+C. The earth is spinning and then the digital brain is spinning.",C. The earth is spinning and then the digital brain is spinning.,C,True,C,True,C,True
+1024867412_1034049020_1:order:0,1024867412_1034049020_1,event_order,tempcompass-pilot40-v1:order:1024867412_1034049020,order_1,"What is the order of events in the video?
+A. A dog is driving, then a girl is walking on the street
+B. A girl is walking on the street, then a dog is driving
+C. A girl is walking on the street while a dog is simultaneously driving","A. A dog is driving, then a girl is walking on the street",A,True,A,True,A,True
+1024867412_1034049020_2:order:0,1024867412_1034049020_2,event_order,tempcompass-pilot40-v1:order:1024867412_1034049020,order_2,"What is the order of events in the video?
+A. A girl is walking on the street, then a dog is driving
+B. A girl is walking on the street while a dog is simultaneously driving
+C. A dog is driving, then a girl is walking on the street","A. A girl is walking on the street, then a dog is driving",A,True,A,True,A,True
+1055413730_1055973887_1:order:0,1055413730_1055973887_1,event_order,tempcompass-pilot40-v1:order:1055413730_1055973887,order_1,"What is the correct order of events in the video?
+A. The fire ball is expanding, then the earth is spinning
+B. The earth is spinning, then the fire ball is expanding
+C. Simultaneously, the earth is spinning and the fire ball is expanding","B. The earth is spinning, then the fire ball is expanding",B,True,B,True,B,True
+1055413730_1055973887_2:order:0,1055413730_1055973887_2,event_order,tempcompass-pilot40-v1:order:1055413730_1055973887,order_2,"What is the correct order of events in the video?
+A. Simultaneously, the earth is spinning and the fire ball is expanding
+B. The fire ball is expanding, then the earth is spinning
+C. The earth is spinning, then the fire ball is expanding","B. The fire ball is expanding, then the earth is spinning",B,True,B,True,B,True
+1058907236_1021488277_1:order:0,1058907236_1021488277_1,event_order,tempcompass-pilot40-v1:order:1058907236_1021488277,order_1,"What is the order of events in the video?
+A. Both events are happening concurrently
+B. A squirrel is foraging and then a person is picking up a pineapple
+C. A person is picking up a pineapple and then a squirrel is foraging",B. A squirrel is foraging and then a person is picking up a pineapple,B,True,B,True,B,True
+1058907236_1021488277_2:order:0,1058907236_1021488277_2,event_order,tempcompass-pilot40-v1:order:1058907236_1021488277,order_2,"What is the order of events in the video?
+A. Both events are happening concurrently
+B. A person is picking up a pineapple and then a squirrel is foraging
+C. A squirrel is foraging and then a person is picking up a pineapple",B. A person is picking up a pineapple and then a squirrel is foraging,B,True,B,True,B,True
+1034736653_1043054206_1:order:0,1034736653_1043054206_1,event_order,tempcompass-pilot40-v1:order:1034736653_1043054206,order_1,"In what order do the events occur in the video?
+A. Cars racing, then women running
+B. Women running, then cars racing
+C. They happen simultaneously","B. Women running, then cars racing",B,True,B,True,B,True
+1034736653_1043054206_2:order:0,1034736653_1043054206_2,event_order,tempcompass-pilot40-v1:order:1034736653_1043054206,order_2,"In what order do the events occur in the video?
+A. They happen simultaneously
+B. Women running, then cars racing
+C. Cars racing, then women running","C. Cars racing, then women running",C,True,C,True,C,True
+1054717541_1047368344_1:order:0,1054717541_1047368344_1,event_order,tempcompass-pilot40-v1:order:1054717541_1047368344,order_1,"What is the sequence of events in the video?
+A. a person is kneading dough followed by a girl jumping into water
+B. a girl jumping into water followed by a person kneading dough
+C. a girl jumping into water while a person kneading dough",A. a person is kneading dough followed by a girl jumping into water,A,True,A,True,A,True
+1054717541_1047368344_2:order:0,1054717541_1047368344_2,event_order,tempcompass-pilot40-v1:order:1054717541_1047368344,order_2,"What is the sequence of events in the video?
+A. a person is kneading dough followed by a girl jumping into water
+B. a girl jumping into water followed by a person kneading dough
+C. a girl jumping into water while a person kneading dough",B. a girl jumping into water followed by a person kneading dough,B,True,B,True,B,True
+1086423566_1094782389_1:order:0,1086423566_1094782389_1,event_order,tempcompass-pilot40-v1:order:1086423566_1094782389,order_1,"What is the correct chronological order of the events in the video?
+A. A dog is giving a high five to a woman, and then foods are added into a bowl
+B. Foods are added into a bowl, while at the same time a dog is giving a high five to a woman
+C. Foods are added into a bowl, and then a dog is giving a high five to a woman","C. Foods are added into a bowl, and then a dog is giving a high five to a woman",C,True,C,True,C,True
+1086423566_1094782389_2:order:0,1086423566_1094782389_2,event_order,tempcompass-pilot40-v1:order:1086423566_1094782389,order_2,"What is the correct chronological order of the events in the video?
+A. A dog is giving a high five to a woman, and then foods are added into a bowl
+B. Foods are added into a bowl, while at the same time a dog is giving a high five to a woman
+C. Foods are added into a bowl, and then a dog is giving a high five to a woman","A. A dog is giving a high five to a woman, and then foods are added into a bowl",A,True,A,True,A,True
+1086105089_1085910917_1:order:0,1086105089_1085910917_1,event_order,tempcompass-pilot40-v1:order:1086105089_1085910917,order_1,"What order do the events occur in?
+A. First, a building is being constructed; then, a woman is drinking water.
+B. Both events happen simultaneously.
+C. First, a woman is drinking water; then, a building is being constructed.","A. First, a building is being constructed; then, a woman is drinking water.",A,True,A,True,A,True
+1086105089_1085910917_2:order:0,1086105089_1085910917_2,event_order,tempcompass-pilot40-v1:order:1086105089_1085910917,order_2,"What order do the events occur in?
+A. First, a building is being constructed; then, a woman is drinking water.
+B. First, a woman is drinking water; then, a building is being constructed.
+C. Both events happen simultaneously.","B. First, a woman is drinking water; then, a building is being constructed.",B,True,B,True,B,True
+1067268406_1067427023_1:order:0,1067268406_1067427023_1,event_order,tempcompass-pilot40-v1:order:1067268406_1067427023,order_1,"What is the order of events in the video?
+A. a white car is driving, then snow particles are melting
+B. snow particles are melting, then a white car is driving
+C. a white car is driving while snow particles are melting simultaneously","A. a white car is driving, then snow particles are melting",C,False,C,False,C,False
+1067268406_1067427023_2:order:0,1067268406_1067427023_2,event_order,tempcompass-pilot40-v1:order:1067268406_1067427023,order_2,"What is the order of events in the video?
+A. a white car is driving while snow particles are melting simultaneously
+B. snow particles are melting, then a white car is driving
+C. a white car is driving, then snow particles are melting","B. snow particles are melting, then a white car is driving",B,True,B,True,B,True
+1067268403_1064645467_1:order:0,1067268403_1064645467_1,event_order,tempcompass-pilot40-v1:order:1067268403_1064645467,order_1,"What is the order of events in the video?
+A. A man doing exercise and wind turbines rotating concurrently
+B. A man doing exercise followed by wind turbines rotating
+C. Wind turbines are rotating followed by a man doing exercise",C. Wind turbines are rotating followed by a man doing exercise,C,True,C,True,C,True
+1067268403_1064645467_2:order:0,1067268403_1064645467_2,event_order,tempcompass-pilot40-v1:order:1067268403_1064645467,order_2,"What is the order of events in the video?
+A. A man doing exercise and wind turbines rotating concurrently
+B. A man doing exercise followed by wind turbines rotating
+C. Wind turbines are rotating followed by a man doing exercise",B. A man doing exercise followed by wind turbines rotating,B,True,B,True,B,True
