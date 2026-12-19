@@ -8,6 +8,15 @@ Three structural mechanisms explain B's penalty. First, under the 112/28 caps, e
 \subsection{Forward-prior bias and motion fragmentation}
 Contrast-pair and variant breakdowns make these failure modes concrete. On \textbf{Attribute Change} (141 pairs), B edges A on naturally ordered clips (95.7\% vs.\ 94.3\%) yet drops on reversed clips (63.8\% vs.\ 68.1\% A and 69.5\% C$'$), with 50/55 failed pairs repeating identical answers across opposite directions. Presenting each frame five times as static images reinforces canonical appearance expectations over observed reversal. On \textbf{Speed} ($n=317$), where judging motion rate requires unbroken displacement cues, tiling hurts most ($-5.99$\,pp vs.\ C$'$, $p=0.0054$): 60-image B (52.05\%) matches single-frame S (51.74\%, $p=1.0$) and falls to 27.8\% on speed-change clips, whereas unbroken C$'$ beats both S ($+6.31$\,pp, $p=0.0225$) and B.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.65\columnwidth]{figures/qualitative_error.png}
+  \caption{An observed prediction failure on an Attribute Change contrast pair. All three primary configurations retain the same predicted option label after temporal reversal, yielding 50\% individual accuracy but zero pair accuracy for this example.}
+  \label{fig:qualitative-error}
+\end{figure}
+
+Figure~\ref{fig:qualitative-error} shows the verified 1077575504 example: each primary configuration answers B for both the original and reversed videos, despite opposite ground truths.
+
 \subsection{Temporal regimes and practical trade-offs}
 Jointly reading A/B/C$'$ with T and S separates TempCompass into four regimes. \textbf{Action} is static-dominated (S = 93.20\%, T = 65.09\%), leaving little headroom for token strategies. \textbf{Attribute Change} and \textbf{Speed} are resolution-sensitive temporal tasks where unbroken high-resolution frames (C$'$) clearly beat fragmented crops (B). \textbf{Event Order} splits between sequential clips (91\%--93\% pair accuracy already achieved by 12 coarse frames) and simultaneous clips (19\%--23\% across all views), pointing to sparse uniform sampling rather than spatial resolution as the bottleneck. Finally, \textbf{Direction} stalls near 49\%--50\% (14.9\%--16.3\% pair accuracy), showing that extra spatial pixels alone do not resolve directional-motion limits in the backbone.
 
