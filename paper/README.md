@@ -24,11 +24,14 @@ The `Build paper PDF` GitHub Actions workflow runs when files under `paper/` cha
 
 ## Draft status
 
-`main.pdf` is a compiled seven-page IEEE-style seminar draft. The full-benchmark
+`main.pdf` is a compiled eight-page IEEE-style seminar draft. The full-benchmark
 results are verified by `scripts/verify_paper_results.py`. The pilot and
 full-proposal scopes remain distinct. See `REFERENCE_AUDIT.md`,
 `WBS_5.1_DECISION.md`, and `FINAL_REVIEW.md` for external-submission items that
 still require human confirmation.
+
+The source-paper audit is recorded in `citation_audit.md`; source PDFs remain
+outside the repository.
 
 ## Local build and pipeline figure
 

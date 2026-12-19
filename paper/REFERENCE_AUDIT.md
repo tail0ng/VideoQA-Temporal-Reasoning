@@ -15,8 +15,12 @@
 - Crossref confirms `ok2026tempcore` as EMNLP 2026, pages 2880--2901.
 - Crossref confirms `nie2024slowfocus`, `wang2026xvqa`, and `liu2024tempcompass`.
 - arXiv metadata confirms `bai2025qwen`, `chen2024internvl`,
-  `zhou2024survey`, and `ayyubi2025enter`.
+  `zhou2024survey`, and `ayyubi2026enter`.
 - `and others` no longer appears in the active `references.bib`.
+- `paper/citation_audit.md` records the external paper archive, official
+  publisher/arXiv metadata checks, compared pages, and manuscript placements.
+- Added verified entries for SlowFocus, DToMA, TempCore, MRVQA, Park
+  multimodal explanations, ENTER, and the 2024 video-LLM survey.
 - The active bibliography now contains verified entries for VideoQA surveys,
   temporal grounding, spatial tiling, dynamic resolution, TempCompass,
   TempCore, and explainable/event-graph reasoning.

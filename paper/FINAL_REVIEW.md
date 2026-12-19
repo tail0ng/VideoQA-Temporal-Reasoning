@@ -31,9 +31,17 @@ join, summary, paired tests, and contrast-pair summaries agree.
      bibliography.
 
 5. **Page-limit and figure layout**
-   - The manuscript was compiled to 7 pages after removing layout hacks and
+   - The manuscript was compiled to 8 pages after removing layout hacks and
      restoring verified citations.
    - The four prepared PNG figures are cited, labeled, and visually checked.
+
+6. **Source-paper citation supplement**
+   - Twelve PDFs in `D:\temp\ppnckh\paper_ppnckh` were extracted and
+     checked against the current manuscript and Git history.
+   - Verified citations were restored for temporal grounding, dynamic token
+     allocation, explainability, and event-graph reasoning.
+   - The active bibliography now contains 19 verified entries.
+   - The source audit is recorded in `paper/citation_audit.md`.
 
 ## Minor issues found and handled
 

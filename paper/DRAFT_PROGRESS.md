@@ -4,8 +4,8 @@ Tài liệu này ghi trạng thái thực tế sau lần khảo sát dữ liệu
 
 ## Trạng thái chung
 
-- Branch làm việc: `paper/fix-layout-and-references`
-- Cơ sở: `origin/main` commit `f1dd405`.
+- Branch làm việc: `paper/citation-source-supplement`
+- Cơ sở: `origin/main` commit `9d44f0b`.
 - Working tree: đang chứa các chỉnh sửa Giai đoạn 2; chưa commit.
 - Dữ liệu thực nghiệm được kiểm tra từ ba nguồn: output local, remote branch GitHub và PDF Sheet.
 - Bản thảo hiện dùng GPU BF16/A100 làm bằng chứng chính, CPU NF4 quick làm bằng chứng bổ sung.
@@ -48,7 +48,8 @@ Tài liệu này ghi trạng thái thực tế sau lần khảo sát dữ liệu
 - `paper/main.pdf`: 5 trang, được repository theo dõi và đã cập nhật.
 - Không có undefined citation/reference hoặc overfull box.
 - Có underfull warnings ở `methodology.tex` và `experimental_setup.tex`.
-- `figures/pipeline.pdf` phát ra cảnh báo xref/PDF damaged; PDF được reconstruct khi compile nhưng file nguồn figure chưa được sửa.
+- Các hình revised PNG được tạo bằng `paper/figures/build_revised_figures.py`
+  và đã được kiểm tra trực quan.
 
 ## Cập nhật đợt chạy đầy đủ TempCompass 1.580 câu (19/12/2026)
 
@@ -64,7 +65,9 @@ Tài liệu này ghi trạng thái thực tế sau lần khảo sát dữ liệu
 - [x] Cập nhật đồng bộ toàn bộ `paper/sections/*.tex` và `main.tex` với kết quả 1.580 câu, kiểm định McNemar, T/S và 338 cặp đối chứng.
 - [x] Rà soát citation và bibliography; metadata chính thức đã được kiểm tra.
 - [x] Tích hợp 4 hình PNG đã chuẩn bị và kiểm tra trực quan.
-- [x] Compile PDF 7 trang, không undefined citation/reference.
+- [x] Compile PDF 8 trang, không undefined citation/reference.
+- [x] Đối chiếu 12 PDF trong `paper_ppnckh` và metadata nguồn công khai.
+- [x] Tạo `paper/citation_audit.md` với vị trí section/trang và trạng thái xác minh.
 - [x] Tạo verifier số liệu và tài liệu reproducibility.
 - [ ] Review chéo toàn bộ nhóm trước khi nộp chính thức.
 
