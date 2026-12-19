@@ -24,11 +24,16 @@ The `Build paper PDF` GitHub Actions workflow runs when files under `paper/` cha
 
 ## Draft status
 
-`main.pdf` is a compiled draft preview, not a final submission. Results and interpretation remain pending until supported by verified evaluation outputs. The pilot and full-proposal scopes are distinct. See `REFERENCE_AUDIT.md` and `WBS_5.1_DECISION.md` for citation, venue-template, page-limit, and submission-policy items that still need confirmation.
+`main.pdf` is a compiled six-page IEEE-style seminar draft. The full-benchmark
+results are verified by `scripts/verify_paper_results.py`. The pilot and
+full-proposal scopes remain distinct. See `REFERENCE_AUDIT.md`,
+`WBS_5.1_DECISION.md`, and `FINAL_REVIEW.md` for external-submission items that
+still require human confirmation.
 
 ## Local build and pipeline figure
 
 From `paper/`, compile the draft with `latexmk -pdf main.tex`. The pipeline
-figure is included as `figures/pipeline.pdf` and uses repository-relative
-paths. To regenerate it, run `python figures/build_pipeline.py` with ReportLab
-installed; ReportLab is not needed to compile the paper.
+figure is included as `figures/pipeline.png` and uses repository-relative
+paths. The four prepared figures are `pipeline.png`,
+`input_configurations.png`, `contrast_pair.png`, and
+`qualitative_error.png`.
