@@ -1,35 +1,47 @@
 \section{Methodology}
 \input{sections/pipeline}
-Figure~\ref{fig:pilot-pipeline} summarizes the three input configurations and their paired evaluation.
+Figure~\ref{fig:pilot-pipeline} summarizes the primary visual configurations and token-matched evaluation protocol.
+
 \subsection{Dataset and evaluation scope}
-We use multiple-choice items from the released TempCompass benchmark \cite{liu2024tempcompass}. The full proposal specifies 1,580 multiple-choice questions across five temporal aspects. The exploratory pilot uses a fixed subset of 40 items: 20 Attribute Change and 20 Event Order. These are \emph{different scopes}; all results and claims in this draft refer to the subset actually evaluated. The repository's \texttt{tempcompass-pilot40-v1} rule selects ten complete pairs per category, preserves the source question IDs and answers, and does not filter items by model prediction. The exported sample sheet records the 40 question IDs and source videos.
+We evaluate on the complete multiple-choice release of TempCompass~\cite{liu2024tempcompass}: 1,580 questions across 410 video variants spanning five temporal aspects---Action (338), Direction (335), Speed (317), Event Order (302), and Attribute Change (288). Alongside per-question accuracy across all 1,580 items, we evaluate all 338 compatible contrast pairs formed by opposite video variants sharing identical questions and option sets with different reference answers, and we examine a fixed, deterministically chosen 40-question paired subset (ten contrast pairs each from Attribute Change and Event Order) shared with a supplementary quantized CPU profile.
 
 \subsection{Time-preserving visual preprocessing}
-For video duration $T$, we sample twelve nominal timestamps at interval midpoints:
+For video duration $T$, we sample twelve nominal timestamps at equal-duration interval midpoints:
 \begin{equation}
   t_i = \frac{(i+1/2)T}{12}, \qquad i=0,\ldots,11.
 \end{equation}
-We retain the decoded frame indices and reported timestamps for auditability. All representations use precisely these sampled frames. Cropping is performed on each original decoded frame before any downstream resizing. Each frame yields four nonoverlapping regions in top-left, top-right, bottom-left, bottom-right order.
+Decoded frame indices and reported timestamps are recorded atomically per video. If timestamp seeking on a variable-frame-rate clip fails or repeats a previously decoded index, the decoder falls back deterministically to monotonic frame-index seeking, and the loader falls back to nominal midpoint timestamps if reported decoder timestamps exhibit non-monotonic jitter while verifying strictly unique decoded indices and alignment across configurations. All multi-frame views consume the exact same twelve decoded frames. Cropping splits each original decoded frame before resizing into four non-overlapping quadrants ordered top-left, top-right, bottom-left, and bottom-right.
 
-\subsection{Input configurations}
+\subsection{Input configurations and visual-token control}
 \begin{table}[t]
 \centering
-\caption{Controlled visual input configurations.}
+\caption{Controlled configurations in the main GPU BF16 run across all 1,580 TempCompass items (1,361 landscape; 219 portrait/square).}
 \label{tab:conditions}
-\begin{tabular}{@{}lll@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
 \toprule
-Condition & Per sampled time & Total images\\
+Cond. & Visual input (landscape / portrait) & Imgs & Visual tok.\\
 \midrule
-A & One whole frame & 12\\
-B & One whole frame + four 2$\times$2 crops & 60\\
-C' & One higher-resolution whole frame & 12\\
+T & Text only (no frames) & 0 & 0\\
+S & 1 middle frame ($392{\times}224$ / $280{\times}308$) & 1 & 112 / 110\\
+A & 12 whole frames ($392{\times}224$ / $280{\times}308$) & 12 & 1,344 / 1,320\\
+B & A + 48 crops ($196{\times}112$ / $140{\times}140$) & 60 & 2,688 / 2,520\\
+C$'$ & 12 high-res ($560{\times}308$ / $392{\times}420$) & 12 & 2,640 / 2,520\\
 \bottomrule
 \end{tabular}
 \end{table}
-B preserves A's whole-frame contextual view and adds four crops at each sampled time. C' uses twelve whole frames adjusted to approximate B's measured visual-token budget. Token matching is based on the \emph{actual processor input} (including image-grid accounting), not on image counts. The proposal defines a maximum relative deviation of 5\% for including a video in paired B/C' comparisons. When this target cannot be met, the matching failure and exclusion reason must be recorded, rather than silently modifying the dataset.
+Table~\ref{tab:conditions} details all five configurations. A uses twelve whole frames; B adds four $2\times2$ crops per timestamp; C$'$ replaces B's crops with higher-resolution whole frames matched to B's measured visual tokens. Under the same prompt template, T supplies zero frames (language prior) and S supplies only the sixth frame ($5.5T/12$) at A's resolution (static single-frame shortcut).
+
+Qwen2.5-VL~\cite{bai2025qwen} pairs a 14-pixel patch size with $2\times2$ spatial merging (one merged token per $28\times28$ pixels). Each image is resized once with bicubic interpolation to the largest aspect-preserving 28-pixel grid within its cap (112 tokens/whole frame; 28/crop), without padding, with processor auto-resizing, extra special tokens, and truncation disabled. All 410 videos fall into two aspect families: 1,361 landscape items map to $392\times224$ whole frames (1,344 tokens in A) and $196\times112$ crops (2,688 in B), while 219 portrait/square items map to $280\times308$ whole frames (1,320 in A) and $140\times140$ crops (2,520 in B). Because each crop equals one quadrant of A, B keeps A's per-quadrant pixel density while duplicating regions across four tiles.
+
+For C$'$, we enumerate all reachable 28-pixel whole-frame grids strictly larger than A within source pixels (no upscaling) and minimize $\lvert 12xy - T_B \rvert$ (ties broken by aspect error). C$'$ selects $560\times308$ (2,640 tokens; 1.79\% gap) for all 1,361 landscape items and $392\times420$ (2,520 tokens; exact token parity) for all 219 portrait/square items, so \textbf{every benchmark item satisfies the 5\% tolerance without upscaling}, confirmed directly from post-processor grids and image-token placeholders.
 
 \subsection{Model inference and prompt control}
-All conditions use the same Qwen2.5-VL-7B-Instruct model family, question and option ordering, and decoding policy. The proposed decoding is greedy (\texttt{do\_sample=False}, \texttt{max\_new\_tokens=8}). Visual elements are ordered by sampling timestamp; crop labels specify their spatial role and are interleaved with their corresponding images. The model is asked to return exactly one option letter.
+All runs use the same frozen, pinned checkpoint of Qwen2.5-VL-7B-Instruct, preserving original question wording and option order while excluding reference answers from prompts. Decoding is deterministic greedy generation without sampling or beam search. Visual inputs are ordered chronologically with decoded (or fallback midpoint) timestamps and spatial role labels (whole frame for S, A, and C$'$; whole frame followed by four quadrant labels for B), followed by the question, labeled choices, and an instruction to reply with a single option letter inside the standard chat template. Interleaving 48 crop tags and image delimiters adds exactly 336 non-image tokens per question in B relative to A and C$'$ (median 578 vs.\ 242 text tokens; 75 in S; 60 in T).
 
 \subsection{Experimental profiles}
-The current evidence contains two distinct profiles. The CPU quick profile uses NF4 double quantization, a nonquantized BF16 tensor type for unquantized weights, FP32 compute, eight CPU threads, and a one-token greedy output. Its metadata records model revision \texttt{cc594898137f460bfe9f0759e9844b3ce807cfb5}. The GPU profile uses BF16 on an NVIDIA A100 40GB. The PDF summary reports aggregate accuracy and resource measures for that profile, but it does not expose the model revision, processor settings, or per-question predictions. Consequently, the CPU and GPU profiles are analyzed separately; their differing hardware, precision, and token profiles prevent a direct pooled comparison.
+We report two separate execution profiles without pooling:
+\begin{itemize}
+  \item \textbf{Main GPU BF16 profile:} Executed on an NVIDIA A100-SXM4-40GB GPU (40,441\,MiB VRAM) with native BF16 precision, scaled dot-product attention, batch size~1, and greedy decoding capped at eight tokens (PyTorch 2.14.1, CUDA 13.0, Transformers 4.52.4). A single-image warm-up and verification pass (112 visual tokens, 195.9\,ms inference, 15,883\,MiB peak VRAM) precedes the 7,900 full-benchmark runs, executed with crash-safe append checkpointing and cross-session resumption across two Colab sessions. Synchronized generation latency and peak allocated VRAM are recorded separately from image and processor preparation.
+  \item \textbf{Supplementary CPU NF4 profile:} Executed on the 40-item paired subset using eight CPU threads, 4-bit NormalFloat double quantization (BF16 unquantized weights, FP32 compute), batch size~4, key--value caching disabled, single-token greedy decoding, and black-padded letterboxing ($56\times56$ in A and B giving 48 and 240 visual tokens; $140\times112$ in C$'$ giving 240 visual tokens).
+\end{itemize}

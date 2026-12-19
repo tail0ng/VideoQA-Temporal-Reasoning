@@ -124,10 +124,118 @@ for entry in manifest[configuration]:
         # Pass item to the inference message/processor here.
 ```
 
-This is the proposed handoff contract; `src/inference/` currently has no
-implementation to integrate with. Do not treat image count as a fixed visual
-token count. OpenCV timestamps are approximate for some codecs and VFR videos;
-verify them using a real TempCompass sample before experimental use.
+OpenCV timestamps are approximate for some codecs and VFR videos. The inference
+manifest loader (`src/inference/inputs.py`) uses `reported_timestamp_s` when
+available, falls back to `target_timestamp_s`, and rejects duplicate decoded
+indices, non-increasing timestamps, and inconsistent crop metadata.
+
+## Qwen2.5-VL GPU inference and reproducibility (WBS 5.7–5.9, 6.5–6.10, 8.1)
+
+The canonical configuration for the verified 40-question TempCompass BF16 run
+(`main_bf16_pilot40_v1_colab`) is stored in
+[`configs/gpu_bf16_pilot40_v1.json`](configs/gpu_bf16_pilot40_v1.json):
+
+- **Model & revision:** `Qwen/Qwen2.5-VL-7B-Instruct` at commit
+  `cc594898137f460bfe9f0759e9844b3ce807cfb5`
+- **Precision & decoding:** `torch.bfloat16` (native BF16 GPU ≥ 20 GiB VRAM),
+  `sdpa` attention, `batch_size=1`, greedy decoding (`do_sample=False`,
+  `max_new_tokens=8`, `num_beams=1`)
+- **Visual-token budget:** `full=112` (`392×224`, 1,344 visual tokens in A),
+  `crop=28` (`196×112`, 2,688 visual tokens in B), and C′ matched within 5%
+  without upscaling above source pixels (`560×308`, 2,640 visual tokens,
+  1.79% relative gap, 40/40 matched)
+
+### Run from CLI (local GPU or CPU token preflight)
+
+First prepare the fixed 40-question subset (see
+[`docs/tempcompass-pilot40.md`](docs/tempcompass-pilot40.md)):
+
+```bash
+.venv/bin/python -m src.data.select_tempcompass
+```
+
+Verify actual processor visual-token counts and B–C′ matching on CPU before
+allocating a GPU:
+
+```bash
+.venv/bin/python -m src.inference.run \
+  --config configs/gpu_bf16_pilot40_v1.json \
+  --mode tokens \
+  --out outputs/tokens_pilot40_v1
+```
+
+Run the full BF16 GPU experiment (includes the 1-image warm-up and smoke check
+saved to `smoke.json`, followed by all 120 A/B/C′ runs with resumable JSONL/CSV
+logging):
+
+```bash
+.venv/bin/python -m src.inference.run \
+  --config configs/gpu_bf16_pilot40_v1.json \
+  --mode main \
+  --precision bf16 \
+  --out outputs/main_bf16_pilot40_v1
+```
+
+### Run on Colab or Kaggle (with Google Drive checkpointing)
+
+Run `python notebooks/pack.py` from the repository root to package `src/` into
+`outputs/khoa_colab_kaggle.ipynb` and upload it to Colab or Kaggle. For a local
+kernel with the repository available, open
+[`notebooks/khoa_inference.ipynb`](notebooks/khoa_inference.ipynb).
+
+- **Google Drive checkpointing & auto-resume:** The notebook mounts Google Drive
+  automatically on Colab, caches the SHA-256-verified TempCompass archive
+  (`tempcompass_videos.zip`, 418 MB) once on Drive while keeping decoded frames
+  and PNG manifests on fast local SSD, appends every inference row in O(1) to
+  `predictions.jsonl` with `fsync`, and atomically mirrors lightweight checkpoints
+  (`run_config.json`, `smoke.json`, `predictions.jsonl`, `predictions.csv`,
+  `resource_usage.csv`, `checkpoint_status.json`, and `eval/`) to Drive every
+  `SYNC_EVERY` rows and inside `finally:`. Re-running with the same `RUN_ID` on
+  a fresh Colab VM restores from Drive and resumes automatically even if the
+  host GPU driver changed.
+- Default `PRECISION = "auto"` selects BF16 on GPUs with native BF16 and
+  ≥ 20 GiB VRAM, and NF4 (FP16 compute, vision encoder and LM head kept in
+  FP16) on Tesla T4 pilots. `main` and `full` runs require an explicit `"nf4"`
+  flag on smaller GPUs; keep quantized runs separate from BF16.
+- `CONFIGS` accepts any ordered subset of `("A", "B", "C_prime", "T", "S")`,
+  supporting both the core A/B/C′ token-allocation comparison and the text-only
+  (`T`) and single-middle-frame (`S`) diagnostic baselines.
+- `read_questions()` accepts flat JSON/CSV exports, `pilot40_v1/questions.jsonl`,
+  and the full 1,580-question `processed/multi-choice.jsonl` export. Ground
+  truth is never included in model prompts.
+
+| Mode | Inputs | Output |
+| --- | --- | --- |
+| `tokens` | CPU + Qwen processor | Image counts, 28-px grids, actual visual/text tokens, B–C′ match flags |
+| `pilot` | GPU + pilot sample | One-image warm-up & smoke check (`smoke.json`), selected configs |
+| `main` | GPU + 40-question split | 40 questions × selected configs with resumable JSONL/CSV + auto-scoring |
+| `full` | GPU + full TempCompass (1,580 questions, 5 dims) | Resumable checkpointed run + Drive backup + `summary.csv` (median/p95) & exact McNemar `paired_comparisons.csv` |
+
+### Output schema, scoring, and verified artifacts
+
+Each run directory writes `run_config.json`, `smoke.json`, `predictions.jsonl`,
+`predictions.csv`, and `resource_usage.csv` (joined by `run_id`, `question_id`,
+and `config`). `preprocess_ms` covers PNG loading through processor output,
+`inference_ms` covers CUDA-synchronized `model.generate`, `total_ms` includes
+transfer and decoding, and `peak_vram_mib` records `torch.cuda.max_memory_allocated`
+including model weights.
+
+Verified lightweight outputs are archived for both the full 1,580-question,
+5-configuration A100 40GB BF16 benchmark (`full_bf16_tempcompass_full_v1`) in
+[`experimental_result_sheets/gpu_bf16_tempcompass_full_v1/`](experimental_result_sheets/gpu_bf16_tempcompass_full_v1/README.md)
+(config: [`configs/gpu_bf16_tempcompass_full_v1.json`](configs/gpu_bf16_tempcompass_full_v1.json);
+7,900 verified runs, 100% B–C′ token match, exact McNemar paired tests, and
+338-pair contrast analysis) and the earlier 40-question subset
+(`main_bf16_pilot40_v1_colab`, reproduced 120/120 bit-for-bit) in
+[`experimental_result_sheets/gpu_bf16_pilot40_v1/`](experimental_result_sheets/gpu_bf16_pilot40_v1/README.md).
+
+To re-score any configuration CSV against the reference subset:
+
+```bash
+.venv/bin/python -m src.evaluation.evaluate \
+  --predictions outputs/main_bf16_pilot40_v1/predictions_A.csv \
+  --questions data/tempcompass/subsets/pilot40_v1/questions.jsonl
+```
 
 Run all repository tests with:
 

@@ -1,99 +1,23 @@
 \section{Introduction}
 
-Video Question Answering (VideoQA) requires a model to
-answer natural-language questions based on visual
-information presented in a video. Beyond recognizing
-objects and scenes, many VideoQA tasks require temporal
-understanding, including identifying changes in object
-attributes and determining the order in which events
-occur. These tasks require models to compare visual
-evidence across different points in time
-\cite{zhong2022video,liu2024tempcompass}.
+Video Question Answering (VideoQA) requires a model to answer natural-language questions grounded in visual evidence across time. Beyond recognizing static objects and scenes, temporal VideoQA requires distinguishing actions, motion speed, motion direction, gradual attribute changes, and the relative order of events~\cite{zhong2022video,liu2024tempcompass}.
 
-A practical challenge in VideoQA is how to represent
-visual information under computational constraints.
-Sampling a limited number of frames reduces the amount
-of visual input, while resizing entire frames may obscure
-small objects or subtle changes in local regions.
-Increasing spatial resolution or providing additional
-image regions may preserve such details, but these
-strategies can also increase the visual-token budget
-and inference cost.
+A central design problem in multimodal VideoQA is how to allocate a bounded visual-token budget. Sampling few frames discards temporal evidence, whereas downsampling entire frames can obscure small objects or subtle regional changes. Providing local image tiles or higher frame resolutions preserves detail, but both increase visual tokens, sequence length, and inference latency.
 
-Tran et al.~\cite{tran2025densification} proposed a
-spatio-temporal input densification framework that
-combines temporal expansion and spatial tiling to
-provide additional visual evidence for VideoQA.
-An open question for temporal understanding is whether
-allocating visual tokens to local image regions offers
-an advantage over allocating a comparable token budget
-to higher-resolution whole frames. A comparison between
-whole frames and additional crops alone cannot separate
-the contribution of spatial representation from that
-of an increased visual-token budget.
+Tran et al.~\cite{tran2025densification} introduced spatio-temporal input densification, combining denser frame sampling with spatial tiling to expand visual evidence. An open question for temporal reasoning is whether allocating visual tokens to static local crops offers any advantage over allocating the \emph{same} visual-token budget to higher-resolution whole frames. Comparing whole frames with crops alone confounds spatial layout with total token count.
 
-We conduct an exploratory pilot using
-Qwen2.5-VL-7B-Instruct \cite{bai2025qwen} and a fixed
-40-item multiple-choice subset from TempCompass
-\cite{liu2024tempcompass}. The subset contains 20 Attribute
-Change questions and 20 Event Order questions, with ten
-complete contrast pairs in each category. The fixed
-selection rule and exported question IDs are recorded in
-the repository's pilot specification and sample sheet.
-These two temporal aspects examine changes in local visual
-states and the relative order of events, respectively.
-
-We compare three visual input configurations while
-keeping the same twelve sampling timestamps:
-(A) whole frames,
-(B) whole frames supplemented with four
-non-overlapping $2\times2$ crops per frame, and
-(C$'$) higher-resolution whole frames whose measured
-visual-token budget is matched to that of B within
-a predefined tolerance.
+We conduct a controlled evaluation using frozen Qwen2.5-VL-7B-Instruct~\cite{bai2025qwen} across the complete multiple-choice release of TempCompass~\cite{liu2024tempcompass}: 1,580 questions spanning 410 videos and all five temporal aspects (Action, Attribute Change, Direction, Event Order, and Speed). Holding twelve uniform sampling timestamps fixed per video, we compare (A) twelve whole frames, (B) the same twelve whole frames plus four non-overlapping $2\times2$ crops per frame (60 images), and (C$'$) twelve higher-resolution whole frames whose measured visual-token budget matches B within 5\% without upscaling. We also run text-only (T) and single-middle-frame (S) diagnostics on every item, analyze all 338 compatible contrast pairs across reversed and reordered clips, and compare against a supplementary CPU quantized profile on a shared 40-item paired subset.
 
 This study addresses three research questions:
-
 \begin{itemize}
-
-    \item \textbf{RQ1:}
-    How does supplementing whole frames with spatial
-    crops (B) affect multiple-choice accuracy compared
-    with using whole frames alone (A)?
-
-    \item \textbf{RQ2:}
-    How does the accuracy difference between B and A
-    vary across Attribute Change and Event Order
-    questions?
-
-    \item \textbf{RQ3:}
-    Under comparable visual-token budgets, how do B
-    and C$'$ differ in accuracy and inference latency
-    on samples for which token matching is verified?
-
+  \item \textbf{RQ1:} How does adding static $2\times2$ crops (B) affect accuracy and latency relative to whole frames alone (A)?
+  \item \textbf{RQ2:} How do configuration differences vary across the five aspects, 338 contrast pairs, and T/S diagnostics?
+  \item \textbf{RQ3:} Under matched visual tokens (within 5\% per item), how do B and C$'$ differ in accuracy, pair consistency, latency, and VRAM?
 \end{itemize}
 
-The contributions of this pilot study are threefold:
-
+Our contributions are threefold:
 \begin{itemize}
-
-    \item A controlled comparison of three visual
-    input configurations using identical temporal
-    sampling points and a fixed multimodal model.
-
-    \item An evaluation protocol that distinguishes
-    the combined effect of adding spatial crops and
-    visual tokens from the comparison of spatial
-    representations under comparable token budgets.
-
-    \item     A fixed TempCompass subset covering two temporal
-    aspects, together with a reporting protocol that
-    separates verified accuracy, visual-token usage,
-    and inference latency.
-
+  \item A controlled, per-question token-matched evaluation of five views (A, B, C$'$, T, S) across all 1,580 TempCompass items, where every B--C$'$ comparison meets the 5\% budget tolerance without upscaling.
+  \item Paired statistical (exact McNemar) and 338-pair contrast evidence showing that static $2\times2$ cropping (B) is outperformed by higher-resolution whole frames (C$'$) on both accuracy and runtime, and trails baseline A.
+  \item Diagnostic and variant analyses separating static shortcuts (93.2\% single-frame Action accuracy) from true temporal bottlenecks, explaining why crops worsen reversed-clip collapse and degrade Speed to single-frame levels.
 \end{itemize}
-
-Given the limited sample size, the use of a single model,
-and differences between experimental profiles, the
-findings are interpreted as exploratory evidence within
-the evaluated configuration.

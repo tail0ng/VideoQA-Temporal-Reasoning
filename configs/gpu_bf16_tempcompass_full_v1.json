@@ -1,0 +1,45 @@
+{
+  "run_name": "full_bf16_tempcompass_full_v1",
+  "phase": "full",
+  "configs": [
+    "A",
+    "B",
+    "C_prime",
+    "T",
+    "S"
+  ],
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "requested_precision": "bf16",
+  "verified_precision": "torch.bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "budget": {
+    "full": 112,
+    "crop": 28
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "num_beams": 1
+  },
+  "token_tolerance": 0.05,
+  "dataset_scope": "tempcompass-full-1580",
+  "samples_sha256": "9493789b66a87d94a4a6f7077a996866f207598c0598176f5bbe1a6da500122e",
+  "default_paths": {
+    "questions": "data/tempcompass/processed/multi-choice.jsonl",
+    "video_dir": "data/tempcompass/videos",
+    "manifest_dir": "outputs/tempcompass",
+    "output_dir": "outputs/full_bf16_tempcompass_full_v1"
+  },
+  "verified_hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_vram_mib": 40441.375,
+    "driver": "580.82.07",
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.52.4",
+    "python": "3.13.18"
+  },
+  "verified_artifacts_dir": "experimental_result_sheets/gpu_bf16_tempcompass_full_v1"
+}

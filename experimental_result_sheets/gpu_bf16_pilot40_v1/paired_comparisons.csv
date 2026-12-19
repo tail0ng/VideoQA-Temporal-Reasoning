@@ -1,0 +1,10 @@
+﻿category,config,baseline,n,gains,losses,both_correct,both_wrong,different_predictions,delta_pp
+all,B,A,40,1,0,33,6,1,2.5
+all,B,C_prime,40,0,0,34,6,0,0.0
+all,C_prime,A,40,1,0,33,6,1,2.5
+attribute_change,B,A,20,1,0,14,5,1,5.0
+attribute_change,B,C_prime,20,0,0,15,5,0,0.0
+attribute_change,C_prime,A,20,1,0,14,5,1,5.0
+event_order,B,A,20,0,0,19,1,0,0.0
+event_order,B,C_prime,20,0,0,19,1,0,0.0
+event_order,C_prime,A,20,0,0,19,1,0,0.0
