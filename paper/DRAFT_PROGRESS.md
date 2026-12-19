@@ -4,9 +4,9 @@ Tài liệu này ghi trạng thái thực tế sau lần khảo sát dữ liệu
 
 ## Trạng thái chung
 
-- Branch làm việc: `paper/wbs-7-8-tai-thanh-draft`
-- Cơ sở: `origin/main` commit `bad3fff`
-- Working tree: sạch trước khi chỉnh sửa; chưa commit.
+- Branch làm việc: `paper/final-review-and-completion`
+- Cơ sở: `origin/main` commit `8fbee14` sau Giai đoạn 1.
+- Working tree: đang chứa các chỉnh sửa Giai đoạn 2; chưa commit.
 - Dữ liệu thực nghiệm được kiểm tra từ ba nguồn: output local, remote branch GitHub và PDF Sheet.
 - Bản thảo hiện dùng GPU BF16/A100 làm bằng chứng chính, CPU NF4 quick làm bằng chứng bổ sung.
 
@@ -62,9 +62,11 @@ Tài liệu này ghi trạng thái thực tế sau lần khảo sát dữ liệu
 - [x] Xác nhận prompt serialization, decoding và software versions của GPU.
 - [x] Đưa raw GPU predictions/resource_usage/smoke/scores cho cả `pilot40_v1` và toàn bộ `tempcompass_full_v1` (1.580 câu × 5 cấu hình) vào `experimental_result_sheets/`.
 - [x] Cập nhật đồng bộ toàn bộ `paper/sections/*.tex` và `main.tex` với kết quả 1.580 câu, kiểm định McNemar, T/S và 338 cặp đối chứng.
-- [ ] Rà soát citation và bibliography (`dong2026leadqa` note, `tang2026survey` chưa cite, `and others`, DOI).
-- [ ] Rà soát lại `figures/pipeline.pdf` (cập nhật sơ đồ có T/S nếu nhóm muốn).
-- [ ] Review chéo toàn bộ nhóm trước khi merge/nộp chính thức.
+- [x] Rà soát citation và bibliography; metadata chính thức đã được kiểm tra.
+- [x] Tích hợp 4 hình PNG đã chuẩn bị và kiểm tra trực quan.
+- [x] Compile PDF 6 trang, không undefined citation/reference.
+- [x] Tạo verifier số liệu và tài liệu reproducibility.
+- [ ] Review chéo toàn bộ nhóm trước khi nộp chính thức.
 
 ## Quyết định khoa học chưa chốt
 

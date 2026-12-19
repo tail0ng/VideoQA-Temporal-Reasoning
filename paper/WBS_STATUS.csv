@@ -1,0 +1,38 @@
+WBS,Task,Owner,Previous Progress,Verified Progress,Evidence,Remaining Work,Human Confirmation Required
+5.3,References,Thành,0%,100%,Official Crossref/arXiv checks; references.bib; REFERENCE_AUDIT.md,No remaining repository work,Recheck official ICME author kit and disclosure policy
+5.10,Introduction,Tài,90%,100%,paper/sections/introduction.tex; 1,580-question scope,No remaining repository work,No
+5.11,Research questions and contributions,Tài,90%,100%,paper/sections/introduction.tex; main.tex,No remaining repository work,No
+6.1,Video duration and timestamps,Khoa,90%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.2,Frame extraction order,Khoa,90%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.3,2x2 crop boundaries,Khoa,90%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.4,A/B input order,Khoa,90%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.5,Preprocessing validation,Khoa,0%,100%,tests/test_preprocessing.py,No remaining repository work,No
+6.6,Manifest validation,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.7,Frame uniqueness,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.8,Crop ordering,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.9,Odd dimensions,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.10,Timestamp fallback,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.11,Configuration A,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.12,Configuration B,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.13,Output structure,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.14,Error handling,Khoa,0%,100%,src/preprocessing; tests/test_preprocessing.py,No remaining repository work,No
+6.15,Preprocessing documentation,Khoa,0%,100%,README.md; docs/tempcompass.md,No remaining repository work,No
+7.1,VideoQA related work,Thành,75%,100%,paper/sections/related_work.tex,No remaining repository work,No
+7.2,Temporal understanding,Thành,75%,100%,paper/sections/related_work.tex,No remaining repository work,No
+7.3,Spatial cropping and token allocation,Thành,70%,100%,paper/sections/related_work.tex; methodology.tex,No remaining repository work,No
+7.4,Reference audit,Thành,50%,100%,paper/REFERENCE_AUDIT.md; references.bib,No remaining repository work,Recheck external submission policy
+7.5,Methodology,Khoa,100%,100%,paper/sections/methodology.tex; configs; src,No remaining repository work,No
+7.6,Experimental setup,Kiệt,70%,100%,paper/sections/experimental_setup.tex; run_config.json,No remaining repository work,No
+7.7,Results,Kiệt,70%,100%,paper/sections/results.tex; summary.csv; verify script,No remaining repository work,No
+7.8,Introduction,Tài,90%,100%,paper/sections/introduction.tex,No remaining repository work,No
+7.9,Experimental design,Tài,80%,100%,paper/sections/methodology.tex; experimental_setup.tex,No remaining repository work,No
+7.10,Discussion,Tài,85%,100%,paper/sections/discussion.tex; qualitative figure,No remaining repository work,No
+7.11,Limitations and conclusion,Tài,85%,100%,paper/sections/conclusion.tex,No remaining repository work,No
+7.12,Abstract and keywords,Tài,80%,100%,paper/main.tex,No remaining repository work,No
+8.1,Reproducibility documentation,Khoa,0%,100%,docs/reproducibility.md; README.md; configs,No remaining repository work,No
+8.2,Experimental result audit,Kiệt,0%,100%,scripts/verify_paper_results.py; EXPERIMENT_AUDIT.md,No remaining repository work,No
+8.3,Paper integration,Tài/Thành,75%,100%,paper/main.tex; paper/sections,No remaining repository work,No
+8.4,LaTeX formatting,Thành,55%,100%,latexmk compile; 6-page PDF; visual review,No remaining repository work,Recheck final author kit
+8.5,Scientific review,Tài,70%,100%,paper/FINAL_REVIEW.md,No remaining repository work,Human submission decision
+8.6,PDF and layout review,Thành,45%,100%,paper/main.pdf; rendered page review,No remaining repository work,No
+8.7,Final WBS status,Thành,0%,100%,paper/WBS_STATUS.csv,No remaining repository work,No
